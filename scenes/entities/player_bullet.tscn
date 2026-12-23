@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/player_bullet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_shot"]
+atlas = ExtResource("2")
+region = Rect2(464, 176, 16, 16)
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 9.0
+
+[sub_resource type="Gradient" id="2"]
+colors = PackedColorArray(1, 0.88, 0.42, 0.95, 0.9, 0.35, 0.1, 0)
+
+[node name="PlayerBullet" type="Area2D"]
+z_index = 5
+collision_layer = 0
+collision_mask = 26
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2.2, 2.2)
+texture = SubResource("Atlas_shot")
+
+[node name="BulletGlow" type="PointLight2D" parent="."]
+color = Color(1, 0.78, 0.35, 1)
+energy = 0.75
+texture = ExtResource("3")
+texture_scale = 0.5
+
+[node name="TrailParticles" type="CPUParticles2D" parent="."]
+amount = 10
+lifetime = 0.2
+explosiveness = 0.1
+direction = Vector2(-1, 0)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color_ramp = SubResource("2")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 1.4
+one_shot = true
+autostart = true

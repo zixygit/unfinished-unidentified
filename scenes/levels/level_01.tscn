@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_base.gd" id="1"]
+[ext_resource type="TileSet" path="res://assets/art/tiles/gothic_tileset.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/colored_land.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/entities/crawler_enemy.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/entities/shield_knight.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/entities/coin.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/torch_oil.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/entities/ammo_pouch.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/entities/heart_pickup.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/entities/checkpoint.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/entities/wall_brazier.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/entities/crumbling_ledge.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/entities/spikes.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/entities/kill_zone.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/entities/level_goal.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/entities/loot_crate.tscn" id="18"]
+[ext_resource type="Resource" path="res://resources/weapons/heavy_crossbow.tres" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/entities/inscription.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/effects/gothic_atmosphere.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc_lore.tscn" id="23"]
+
+[sub_resource type="Gradient" id="Grad_ash"]
+colors = PackedColorArray(0.75, 0.68, 0.58, 0.45, 0.4, 0.35, 0.3, 0)
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("1")
+level_index = 0
+camera_limit_left = 0
+camera_limit_top = -140
+camera_limit_right = 3072
+camera_limit_bottom = 680
+
+[node name="DarknessModulate" type="CanvasModulate" parent="."]
+color = Color(0.22, 0.19, 0.17, 1)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.22, 0.14)
+motion_mirroring = Vector2(1024, 0)
+
+[node name="SpriteA" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+modulate = Color(0.24, 0.22, 0.22, 1)
+position = Vector2(512, 220)
+texture = ExtResource("3")
+
+[node name="SpriteB" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+modulate = Color(0.24, 0.22, 0.22, 1)
+position = Vector2(1536, 220)
+texture = ExtResource("3")
+
+[node name="MoonlightShafts" type="Node2D" parent="."]
+
+[node name="Moon1" type="PointLight2D" parent="MoonlightShafts"]
+position = Vector2(672, 120)
+color = Color(0.48, 0.58, 0.78, 1)
+energy = 0.85
+shadow_enabled = true
+texture = ExtResource("4")
+texture_scale = 2.8
+
+[node name="Moon2" type="PointLight2D" parent="MoonlightShafts"]
+position = Vector2(1984, 140)
+color = Color(0.48, 0.58, 0.78, 1)
+energy = 0.75
+shadow_enabled = true
+texture = ExtResource("4")
+texture_scale = 2.8
+
+[node name="AmbientAsh" type="CPUParticles2D" parent="."]
+position = Vector2(1400, 260)
+amount = 55
+lifetime = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(1500, 240)
+direction = Vector2(-1, 0.3)
+spread = 35.0
+gravity = Vector2(0, 8)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Grad_ash")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAD///z/AAADAAQAAAAwAPz/AAADAAQAAAD///3/AAADAAQAAAAwAP3/AAADAAQAAAD///7/AAADAAQAAAAwAP7/AAADAAQAAAD/////AAADAAQAAAAwAP//AAADAAQAAAD//wAAAAADAAQAAAAwAAAAAAADAAQAAAD//wEAAAADAAQAAAAwAAEAAAADAAQAAAD//wIAAAADAAQAAAAwAAIAAAADAAQAAAD//wMAAAADAAQAAAAwAAMAAAADAAQAAAD//wQAAAADAAQAAAAwAAQAAAADAAQAAAD//wUAAAADAAQAAAAwAAUAAAADAAQAAAD//wYAAAADAAQAAAAwAAYAAAADAAQAAAD//wcAAAADAAQAAAAwAAcAAAADAAQAAAD//wgAAAADAAQAAAAwAAgAAAADAAQAAAD//wkAAAADAAQAAAAwAAkAAAADAAQAAAD//woAAAADAAQAAAAwAAoAAAADAAQAAAD//wsAAAADAAQAAAAwAAsAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAASAAAAAAADAAQAAAATAAAAAAADAAQAAAAUAAAAAAADAAQAAAAVAAAAAAADAAQAAAAjAAEAAAADAAQAAAAkAAEAAAADAAQAAAAlAAEAAAADAAQAAAAAAAYAAAACAAUAAAAAAAcAAAADAAQAAAAAAAgAAAADAAQAAAAAAAkAAAADAAQAAAAAAAoAAAADAAQAAAAAAAsAAAADAAQAAAABAAYAAAACAAUAAAABAAcAAAADAAQAAAABAAgAAAADAAQAAAABAAkAAAADAAQAAAABAAoAAAADAAQAAAABAAsAAAADAAQAAAACAAYAAAACAAUAAAACAAcAAAADAAQAAAACAAgAAAADAAQAAAACAAkAAAADAAQAAAACAAoAAAADAAQAAAACAAsAAAADAAQAAAADAAYAAAACAAUAAAADAAcAAAADAAQAAAADAAgAAAADAAQAAAADAAkAAAADAAQAAAADAAoAAAADAAQAAAADAAsAAAADAAQAAAAEAAYAAAACAAUAAAAEAAcAAAADAAQAAAAEAAgAAAADAAQAAAAEAAkAAAADAAQAAAAEAAoAAAADAAQAAAAEAAsAAAADAAQAAAAFAAYAAAACAAUAAAAFAAcAAAADAAQAAAAFAAgAAAADAAQAAAAFAAkAAAADAAQAAAAFAAoAAAADAAQAAAAFAAsAAAADAAQAAAAGAAYAAAACAAUAAAAGAAcAAAADAAQAAAAGAAgAAAADAAQAAAAGAAkAAAADAAQAAAAGAAoAAAADAAQAAAAGAAsAAAADAAQAAAAHAAYAAAACAAUAAAAHAAcAAAADAAQAAAAHAAgAAAADAAQAAAAHAAkAAAADAAQAAAAHAAoAAAADAAQAAAAHAAsAAAADAAQAAAAIAAUAAAACAAcAAAAIAAYAAAADAAQAAAAIAAcAAAADAAQAAAAIAAgAAAADAAQAAAAIAAkAAAADAAQAAAAIAAoAAAADAAQAAAAIAAsAAAADAAQAAAAJAAUAAAACAAUAAAAJAAYAAAADAAQAAAAJAAcAAAADAAQAAAAJAAgAAAADAAQAAAAJAAkAAAADAAQAAAAJAAoAAAADAAQAAAAJAAsAAAADAAQAAAAKAAUAAAACAAUAAAAKAAYAAAADAAQAAAAKAAcAAAADAAQAAAAKAAgAAAADAAQAAAAKAAkAAAADAAQAAAAKAAoAAAADAAQAAAAKAAsAAAADAAQAAAALAAUAAAACAAUAAAALAAYAAAADAAQAAAALAAcAAAADAAQAAAALAAgAAAADAAQAAAALAAkAAAADAAQAAAALAAoAAAADAAQAAAALAAsAAAADAAQAAAAMAAUAAAACAAgAAAAMAAYAAAADAAQAAAAMAAcAAAADAAQAAAAMAAgAAAADAAQAAAAMAAkAAAADAAQAAAAMAAoAAAADAAQAAAAMAAsAAAADAAQAAAANAAYAAAACAAUAAAAOAAYAAAACAAUAAAAPAAYAAAACAAQAAAANAAcAAAADAAQAAAANAAgAAAADAAQAAAANAAkAAAADAAQAAAANAAoAAAADAAQAAAANAAsAAAADAAQAAAAOAAcAAAADAAQAAAAOAAgAAAADAAQAAAAOAAkAAAADAAQAAAAOAAoAAAADAAQAAAAOAAsAAAADAAQAAAAPAAcAAAADAAQAAAAPAAgAAAADAAQAAAAPAAkAAAADAAQAAAAPAAoAAAADAAQAAAAPAAsAAAADAAQAAAASAAYAAAACAAYAAAATAAYAAAACAAUAAAAUAAYAAAACAAUAAAAVAAYAAAACAAUAAAAWAAYAAAACAAUAAAAXAAYAAAACAAUAAAAYAAYAAAACAAUAAAAZAAYAAAACAAUAAAAaAAYAAAACAAUAAAAbAAYAAAACAAUAAAAcAAYAAAACAAUAAAASAAcAAAADAAQAAAASAAgAAAADAAQAAAASAAkAAAADAAQAAAASAAoAAAADAAQAAAASAAsAAAADAAQAAAATAAcAAAADAAQAAAATAAgAAAADAAQAAAATAAkAAAADAAQAAAATAAoAAAADAAQAAAATAAsAAAADAAQAAAAUAAcAAAADAAQAAAAUAAgAAAADAAQAAAAUAAkAAAADAAQAAAAUAAoAAAADAAQAAAAUAAsAAAADAAQAAAAVAAcAAAADAAQAAAAVAAgAAAADAAQAAAAVAAkAAAADAAQAAAAVAAoAAAADAAQAAAAVAAsAAAADAAQAAAAWAAcAAAADAAQAAAAWAAgAAAADAAQAAAAWAAkAAAADAAQAAAAWAAoAAAADAAQAAAAWAAsAAAADAAQAAAAXAAcAAAADAAQAAAAXAAgAAAADAAQAAAAXAAkAAAADAAQAAAAXAAoAAAADAAQAAAAXAAsAAAADAAQAAAAYAAcAAAADAAQAAAAYAAgAAAADAAQAAAAYAAkAAAADAAQAAAAYAAoAAAADAAQAAAAYAAsAAAADAAQAAAAZAAcAAAADAAQAAAAZAAgAAAADAAQAAAAZAAkAAAADAAQAAAAZAAoAAAADAAQAAAAZAAsAAAADAAQAAAAaAAcAAAADAAQAAAAaAAgAAAADAAQAAAAaAAkAAAADAAQAAAAaAAoAAAADAAQAAAAaAAsAAAADAAQAAAAbAAcAAAADAAQAAAAbAAgAAAADAAQAAAAbAAkAAAADAAQAAAAbAAoAAAADAAQAAAAbAAsAAAADAAQAAAAcAAcAAAADAAQAAAAcAAgAAAADAAQAAAAcAAkAAAADAAQAAAAcAAoAAAADAAQAAAAcAAsAAAADAAQAAAAUAAQAAAACAAsAAAAVAAQAAAACAAoAAAAWAAQAAAACAAkAAAAdAAcAAAACAAUAAAAdAAgAAAADAAQAAAAdAAkAAAADAAQAAAAdAAoAAAADAAQAAAAdAAsAAAADAAQAAAAeAAcAAAACAAUAAAAeAAgAAAADAAQAAAAeAAkAAAADAAQAAAAeAAoAAAADAAQAAAAeAAsAAAADAAQAAAAfAAcAAAACAAUAAAAfAAgAAAADAAQAAAAfAAkAAAADAAQAAAAfAAoAAAADAAQAAAAfAAsAAAADAAQAAAAgAAcAAAACAAUAAAAgAAgAAAADAAQAAAAgAAkAAAADAAQAAAAgAAoAAAADAAQAAAAgAAsAAAADAAQAAAAhAAYAAAACAAYAAAAiAAYAAAACAAUAAAAhAAcAAAADAAQAAAAhAAgAAAADAAQAAAAhAAkAAAADAAQAAAAhAAoAAAADAAQAAAAhAAsAAAADAAQAAAAiAAcAAAADAAQAAAAiAAgAAAADAAQAAAAiAAkAAAADAAQAAAAiAAoAAAADAAQAAAAiAAsAAAADAAQAAAAjAAUAAAACAAcAAAAjAAYAAAADAAQAAAAjAAcAAAADAAQAAAAjAAgAAAADAAQAAAAjAAkAAAADAAQAAAAjAAoAAAADAAQAAAAjAAsAAAADAAQAAAAkAAUAAAACAAUAAAAkAAYAAAADAAQAAAAkAAcAAAADAAQAAAAkAAgAAAADAAQAAAAkAAkAAAADAAQAAAAkAAoAAAADAAQAAAAkAAsAAAADAAQAAAAlAAUAAAACAAUAAAAlAAYAAAADAAQAAAAlAAcAAAADAAQAAAAlAAgAAAADAAQAAAAlAAkAAAADAAQAAAAlAAoAAAADAAQAAAAlAAsAAAADAAQAAAAmAAUAAAACAAUAAAAmAAYAAAADAAQAAAAmAAcAAAADAAQAAAAmAAgAAAADAAQAAAAmAAkAAAADAAQAAAAmAAoAAAADAAQAAAAmAAsAAAADAAQAAAAnAAUAAAACAAUAAAAnAAYAAAADAAQAAAAnAAcAAAADAAQAAAAnAAgAAAADAAQAAAAnAAkAAAADAAQAAAAnAAoAAAADAAQAAAAnAAsAAAADAAQAAAAoAAUAAAACAAUAAAAoAAYAAAADAAQAAAAoAAcAAAADAAQAAAAoAAgAAAADAAQAAAAoAAkAAAADAAQAAAAoAAoAAAADAAQAAAAoAAsAAAADAAQAAAApAAUAAAACAAgAAAApAAYAAAADAAQAAAApAAcAAAADAAQAAAApAAgAAAADAAQAAAApAAkAAAADAAQAAAApAAoAAAADAAQAAAApAAsAAAADAAQAAAAqAAYAAAACAAUAAAAqAAcAAAADAAQAAAAqAAgAAAADAAQAAAAqAAkAAAADAAQAAAAqAAoAAAADAAQAAAAqAAsAAAADAAQAAAArAAYAAAACAAUAAAArAAcAAAADAAQAAAArAAgAAAADAAQAAAArAAkAAAADAAQAAAArAAoAAAADAAQAAAArAAsAAAADAAQAAAAsAAYAAAACAAUAAAAsAAcAAAADAAQAAAAsAAgAAAADAAQAAAAsAAkAAAADAAQAAAAsAAoAAAADAAQAAAAsAAsAAAADAAQAAAAtAAYAAAACAAUAAAAtAAcAAAADAAQAAAAtAAgAAAADAAQAAAAtAAkAAAADAAQAAAAtAAoAAAADAAQAAAAtAAsAAAADAAQAAAAuAAYAAAACAAUAAAAuAAcAAAADAAQAAAAuAAgAAAADAAQAAAAuAAkAAAADAAQAAAAuAAoAAAADAAQAAAAuAAsAAAADAAQAAAAvAAYAAAACAAUAAAAvAAcAAAADAAQAAAAvAAgAAAADAAQAAAAvAAkAAAADAAQAAAAvAAoAAAADAAQAAAAvAAsAAAADAAQAAAA=")
+tile_set = ExtResource("2")
+
+[node name="Player" parent="." instance=ExtResource("5")]
+position = Vector2(128, 384)
+
+[node name="Inscriptions" type="Node2D" parent="."]
+
+[node name="Tablet1" parent="Inscriptions" instance=ExtResource("20")]
+position = Vector2(288, 384)
+inscription_title = "GATEHOUSE EPITAPH"
+inscription_text = "Strike bone with your cleaver [F / RMB] to steal embers. Fire lead [Space / LMB] only when steel blocks your path."
+
+[node name="Tablet2" parent="Inscriptions" instance=ExtResource("20")]
+position = Vector2(1696, 384)
+inscription_title = "WARNING ON THE CRUMBLED ARCH"
+inscription_text = "An Ironclad Templar guards the ridge ahead. Shatter its shield with shot, or dodge [Shift] past its back."
+
+[node name="TownNPCs" type="Node2D" parent="."]
+
+[node name="BellRingerNPC" parent="TownNPCs" instance=ExtResource("23")]
+position = Vector2(416, 384)
+npc_variant = 0
+npc_name = "HOLLOW BELL-RINGER"
+dialogue_text = "The parish bell cracked three nights past. Mind your wick, pilgrim — when dread takes hold, the shadows sprout teeth."
+
+[node name="AshWidowNPC" parent="TownNPCs" instance=ExtResource("23")]
+position = Vector2(1248, 384)
+npc_variant = 1
+npc_name = "THE ASH-WIDOW"
+dialogue_text = "They sealed the chapel behind sunken fen and bone. Seek the Lantern Shrine beyond the arch before your ember dies."
+
+[node name="Braziers" type="Node2D" parent="."]
+
+[node name="StartBrazier" parent="Braziers" instance=ExtResource("13")]
+position = Vector2(160, 384)
+start_lit = true
+
+[node name="Brazier1" parent="Braziers" instance=ExtResource("13")]
+position = Vector2(896, 384)
+
+[node name="Brazier2" parent="Braziers" instance=ExtResource("13")]
+position = Vector2(2272, 320)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Crawler1" parent="Enemies" instance=ExtResource("6")]
+position = Vector2(1440, 384)
+
+[node name="Crawler2" parent="Enemies" instance=ExtResource("6")]
+position = Vector2(2368, 320)
+
+[node name="ShieldKnight1" parent="Enemies" instance=ExtResource("7")]
+position = Vector2(2752, 384)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="ArbalestCrate" parent="Props" instance=ExtResource("18")]
+position = Vector2(672, 320)
+drop_type = 4
+weapon_drop = ExtResource("19")
+
+[node name="AmmoCrate" parent="Props" instance=ExtResource("18")]
+position = Vector2(1600, 384)
+drop_type = 1
+
+[node name="Crumble1" parent="Props" instance=ExtResource("14")]
+position = Vector2(1952, 384)
+
+[node name="Crumble2" parent="Props" instance=ExtResource("14")]
+position = Vector2(2048, 384)
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Relic1" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(448, 344)
+
+[node name="Relic2" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(1056, 260)
+
+[node name="Oil1" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(1376, 216)
+
+[node name="Ammo1" parent="Pickups" instance=ExtResource("10")]
+position = Vector2(1312, 216)
+
+[node name="Heart1" parent="Pickups" instance=ExtResource("11")]
+position = Vector2(1440, 216)
+
+[node name="Oil2" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(2144, 344)
+
+[node name="Relic3" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(2496, 270)
+
+[node name="Ammo2" parent="Pickups" instance=ExtResource("10")]
+position = Vector2(2624, 344)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spikes1" parent="Hazards" instance=ExtResource("15")]
+position = Vector2(1888, 448)
+
+[node name="Spikes2" parent="Hazards" instance=ExtResource("15")]
+position = Vector2(1952, 448)
+
+[node name="Spikes3" parent="Hazards" instance=ExtResource("15")]
+position = Vector2(2016, 448)
+
+[node name="Spikes4" parent="Hazards" instance=ExtResource("15")]
+position = Vector2(2080, 448)
+
+[node name="KillZone" parent="Hazards" instance=ExtResource("16")]
+position = Vector2(1500, 740)
+
+[node name="Checkpoint" parent="." instance=ExtResource("12")]
+position = Vector2(1792, 384)
+
+[node name="LevelGoal" parent="." instance=ExtResource("17")]
+position = Vector2(2912, 384)
+
+[node name="GothicAtmosphere" parent="." instance=ExtResource("21")]
+
+[node name="HUD" parent="." instance=ExtResource("22")]

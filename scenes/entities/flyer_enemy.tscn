@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/flyer_enemy.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_bat"]
+atlas = ExtResource("2")
+region = Rect2(416, 128, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bat"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_bat")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="Circle_bat"]
+radius = 20.0
+
+[sub_resource type="Gradient" id="Grad_bat"]
+colors = PackedColorArray(0.75, 0.25, 0.25, 1, 0.2, 0.12, 0.12, 0)
+
+[node name="FlyerEnemy" type="CharacterBody2D" groups=["enemies"]]
+z_index = 2
+collision_layer = 2
+collision_mask = 24
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.84, 0.72, 0.64, 1)
+scale = Vector2(3.4, 3.4)
+sprite_frames = SubResource("SpriteFrames_bat")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="EyeGlow" type="PointLight2D" parent="."]
+color = Color(0.95, 0.25, 0.22, 1)
+energy = 0.65
+texture = ExtResource("3")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_bat")
+
+[node name="DeathParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 18
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.9
+spread = 180.0
+gravity = Vector2(0, 180)
+initial_velocity_min = 60.0
+initial_velocity_max = 150.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color_ramp = SubResource("Grad_bat")

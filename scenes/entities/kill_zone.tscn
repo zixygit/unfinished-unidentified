@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cdp6ijv33a0bm"]
+
+[ext_resource type="Script" uid="uid://ephuj765i00t" path="res://scripts/entities/kill_zone.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Rect_kill"]
+size = Vector2(4000, 120)
+
+[node name="KillZone" type="Area2D" unique_id=1914276813]
+collision_layer = 0
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=569057372]
+shape = SubResource("Rect_kill")

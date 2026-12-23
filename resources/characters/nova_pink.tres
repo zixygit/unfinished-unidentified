@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://cmgc86w7b0rd8"]
+
+[ext_resource type="Script" uid="uid://dbq8eo4jhajow" path="res://scripts/resources/character_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cgfwdih7iofb1" path="res://assets/art/player/spritesheet_players.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://babcixtgmrryu" path="res://assets/art/ui/spritesheet_hud.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_portrait"]
+atlas = ExtResource("3")
+region = Rect2(512, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit"]
+atlas = ExtResource("2")
+region = Rect2(384, 1024, 128, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle"]
+atlas = ExtResource("2")
+region = Rect2(384, 512, 128, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump"]
+atlas = ExtResource("2")
+region = Rect2(768, 1536, 128, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk1"]
+atlas = ExtResource("2")
+region = Rect2(256, 1792, 128, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk2"]
+atlas = ExtResource("2")
+region = Rect2(256, 1536, 128, 256)
+
+[sub_resource type="SpriteFrames" id="Frames_nova"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hit")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_jump")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk2")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[resource]
+script = ExtResource("1")
+character_id = "nova"
+display_name = "Nova (Guardian)"
+description = "Extra armor (4 Hearts) and higher jump arc."
+max_health = 4
+walk_speed = 290.0
+jump_velocity = -775.0
+double_jump_velocity = -710.0
+dash_speed = 610.0
+accent_color = Color(1, 0.45, 0.72, 1)
+sprite_frames = SubResource("Frames_nova")
+portrait_texture = SubResource("Atlas_portrait")

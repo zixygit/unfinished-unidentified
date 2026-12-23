@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="Atlas_proj"]
+atlas = ExtResource("2")
+region = Rect2(448, 176, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_icon"]
+atlas = ExtResource("2")
+region = Rect2(672, 144, 16, 16)
+
+[resource]
+script = ExtResource("1")
+weapon_id = "witchfire_shot"
+display_name = "Blunderbuss"
+damage = 1
+fire_cooldown = 0.62
+bullet_speed = 860.0
+gravity_scale = 120.0
+pellet_count = 3
+spread_degrees = 15.0
+bullet_scale = 2.1
+projectile_tint = Color(0.98, 0.42, 0.28, 1)
+sfx_id = "flintlock"
+projectile_texture = SubResource("Atlas_proj")
+icon_texture = SubResource("Atlas_icon")

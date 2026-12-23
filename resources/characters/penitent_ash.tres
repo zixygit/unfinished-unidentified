@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="Atlas_hero"]
+atlas = ExtResource("2")
+region = Rect2(400, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="Frames_penitent"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"attack_1",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"attack_2",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"attack_3",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"dash",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"roll",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hero")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 12.0
+}]
+
+[resource]
+script = ExtResource("1")
+character_id = "penitent_ash"
+display_name = "Fantasy Knight (Exile)"
+description = "Armored survivor with 3-hit blade combo, roll, dash, and flintlock."
+max_health = 3
+walk_speed = 290.0
+jump_velocity = -775.0
+double_jump_velocity = -775.0
+dash_speed = 560.0
+can_double_jump = false
+can_dash = true
+accent_color = Color(0.92, 0.78, 0.56, 1)
+sprite_frames = SubResource("Frames_penitent")
+portrait_texture = SubResource("Atlas_hero")

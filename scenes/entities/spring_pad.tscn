@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d17s7pfscv4lm"]
+
+[ext_resource type="Script" uid="uid://dh7vdkdwj5i61" path="res://scripts/entities/spring_pad.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://crr6cmbjxh4o1" path="res://assets/art/tiles/spritesheet_tiles.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="Atlas_idle"]
+atlas = ExtResource("2")
+region = Rect2(128, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas_sprung"]
+atlas = ExtResource("2")
+region = Rect2(128, 1664, 128, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_spring"]
+size = Vector2(48, 28)
+
+[node name="SpringPad" type="Area2D" unique_id=2076802078]
+z_index = 1
+collision_layer = 0
+script = ExtResource("1")
+
+[node name="SpriteIdle" type="Sprite2D" parent="." unique_id=1356034025]
+position = Vector2(0, -32)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("Atlas_idle")
+
+[node name="SpriteSprung" type="Sprite2D" parent="." unique_id=1637491112]
+visible = false
+position = Vector2(0, -32)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("Atlas_sprung")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464135194]
+position = Vector2(0, -14)
+shape = SubResource("Rect_spring")

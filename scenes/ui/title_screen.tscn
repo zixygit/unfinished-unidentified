@@ -1,0 +1,299 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/art/ui/game_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/colored_land.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="4"]
+
+[sub_resource type="AtlasTexture" id="Atlas_hero"]
+atlas = ExtResource("4")
+region = Rect2(400, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_oil"]
+atlas = ExtResource("4")
+region = Rect2(640, 208, 16, 16)
+
+[sub_resource type="Gradient" id="Grad_embers"]
+colors = PackedColorArray(1, 0.72, 0.25, 0.85, 0.85, 0.25, 0.08, 0)
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.24, 0.19, 0.16, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Tint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.03, 0.76)
+
+[node name="TitleEmbers" type="CPUParticles2D" parent="."]
+position = Vector2(400, 480)
+amount = 28
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(420, 10)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -15)
+initial_velocity_min = 24.0
+initial_velocity_max = 58.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Grad_embers")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ArtRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="HeroPreview" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ArtRow"]
+texture_filter = 1
+modulate = Color(0.92, 0.85, 0.74, 1)
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = SubResource("Atlas_hero")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ArtRow"]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ArtRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.44, 1)
+theme_override_font_sizes/font_size = 34
+text = "WICK & IRON"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ArtRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.32, 0.28, 1)
+theme_override_font_sizes/font_size = 13
+text = "KEEP THE FLAME ALIVE OR BE DEVOURED"
+horizontal_alignment = 1
+
+[node name="OilPreview" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ArtRow"]
+texture_filter = 1
+modulate = Color(1, 0.78, 0.36, 1)
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("Atlas_oil")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharacterRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrevCharButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "<"
+
+[node name="CharInfo" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="CharNameLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow/CharInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Witch Hunter"
+horizontal_alignment = 1
+
+[node name="CharDescLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow/CharInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 0.92)
+theme_override_font_sizes/font_size = 12
+text = "Balanced exile armed with iron cleaver, flintlock, and lantern."
+horizontal_alignment = 1
+
+[node name="NextCharButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = ">"
+
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons"]
+layout_mode = 2
+text = "Enter the Ruins"
+
+[node name="AudioRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MusicButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/AudioRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music: ON"
+
+[node name="SfxButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/AudioRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SFX: ON"
+
+[node name="FooterRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreditsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Credits & Licenses"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quit"
+
+[node name="LevelLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.64, 0.54, 1)
+theme_override_font_sizes/font_size = 13
+text = "CHAPTER SELECT"
+horizontal_alignment = 1
+
+[node name="LevelSelectBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Level1Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LevelSelectBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "I. Cemetery"
+
+[node name="Level2Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LevelSelectBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "II. Swamp"
+
+[node name="Level3Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LevelSelectBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "III. Chapel"
+
+[node name="ControlsHint" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.64, 0.56, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "Move: A/D | Jump: W | Roll/Dash: Shift/X | Cleaver Combo: F/RMB | Flintlock: Space/LMB | Interact/Talk: E | Q: Weapon"
+horizontal_alignment = 1
+
+[node name="CreditsOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.02, 0.86)
+
+[node name="PanelContainer" type="PanelContainer" parent="CreditsOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -180.0
+offset_right = 310.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CreditsOverlay/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsOverlay/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CreditsTitle" type="Label" parent="CreditsOverlay/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.44, 1)
+theme_override_font_sizes/font_size = 20
+text = "CREDITS & LICENSES"
+horizontal_alignment = 1
+
+[node name="CreditsBody" type="Label" parent="CreditsOverlay/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 12
+text = "Base Engine & Demo Code: Godot Foundation Platformer 2D Demo (MIT License)
+Church Pack (Target): GothicVania Church Pack by Ansimuz (Luis Zuno) - CC-BY-3.0
+Environment Packs: GothicVania Cemetery & Town (CC0), GothicVania Swamp (Free Commercial)
+Hero & Boss (Target): Fantasy Knight by aamatniekss (No standalone resale/AI) | Undead Executioner by DarkPixel-Kronovi
+UI, Props & Audio (Target): Dark Dwellers GUI, Font Kit III, Gotfridus, Halloween 119 Props (CC0), Halloween UI Sounds
+Active CC0 Fallbacks: Kenney (Platformer Redux, Medieval, 1-Bit Pack, Audio) & OpenGameArt CC0 Music"
+autowrap_mode = 2
+
+[node name="CloseCreditsButton" type="Button" parent="CreditsOverlay/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Return"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow/PrevCharButton" to="." method="_on_prev_char_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CharacterRow/NextCharButton" to="." method="_on_next_char_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/AudioRow/MusicButton" to="." method="_on_music_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/AudioRow/SfxButton" to="." method="_on_sfx_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/FooterRow/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons/FooterRow/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CreditsOverlay/PanelContainer/MarginContainer/VBoxContainer/CloseCreditsButton" to="." method="_on_close_credits_button_pressed"]

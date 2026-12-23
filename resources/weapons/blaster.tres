@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://3c37t3hyjfob"]
+
+[ext_resource type="Script" uid="uid://7j8gbsq8h8le" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://iahbbaoancnb" path="res://assets/art/props/particles/fireball.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://duqoqk7khgy7q" path="res://assets/art/items/spritesheet_items.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_icon"]
+atlas = ExtResource("3")
+region = Rect2(640, 128, 128, 128)
+
+[resource]
+script = ExtResource("1")
+fire_cooldown = 0.24
+gravity_scale = 140.0
+projectile_texture = ExtResource("2")
+icon_texture = SubResource("Atlas_icon")

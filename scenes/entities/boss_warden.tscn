@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/boss_warden.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_boss"]
+atlas = ExtResource("2")
+region = Rect2(480, 96, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_boss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_boss")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_boss"]
+size = Vector2(78, 86)
+
+[sub_resource type="Gradient" id="Grad_boss"]
+colors = PackedColorArray(0.95, 0.25, 0.25, 1, 0.95, 0.65, 0.2, 0)
+
+[node name="BossWarden" type="CharacterBody2D" groups=["enemies"]]
+z_index = 3
+collision_layer = 2
+collision_mask = 24
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.92, 0.78, 0.72, 1)
+position = Vector2(0, -46)
+scale = Vector2(5.8, 5.8)
+sprite_frames = SubResource("SpriteFrames_boss")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DreadAura" type="PointLight2D" parent="."]
+position = Vector2(0, -48)
+color = Color(0.95, 0.24, 0.2, 1)
+energy = 1.4
+texture = ExtResource("3")
+texture_scale = 1.9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -43)
+shape = SubResource("Rect_boss")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, -48)
+
+[node name="DeathParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -44)
+emitting = false
+amount = 44
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.95
+spread = 180.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 90.0
+initial_velocity_max = 260.0
+scale_amount_min = 6.0
+scale_amount_max = 12.0
+color_ramp = SubResource("Grad_boss")

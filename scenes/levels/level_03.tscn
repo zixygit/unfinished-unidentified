@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_base.gd" id="1"]
+[ext_resource type="TileSet" path="res://assets/art/tiles/gothic_tileset.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/colored_shroom.png" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/entities/flyer_enemy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/entities/shooter_enemy.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/entities/shield_knight.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/entities/boss_warden.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/moving_platform.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/entities/spring_pad.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/entities/loot_crate.tscn" id="11"]
+[ext_resource type="Resource" path="res://resources/weapons/witchfire_shot.tres" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/entities/coin.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/entities/torch_oil.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/entities/ammo_pouch.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/entities/heart_pickup.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/entities/spikes.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/entities/kill_zone.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/entities/checkpoint.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/entities/level_goal.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/entities/inscription.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/entities/wall_brazier.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/entities/blood_altar.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/entities/iron_gate.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/entities/pendulum_blade.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/entities/crumbling_ledge.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/effects/gothic_atmosphere.tscn" id="27"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="28"]
+
+[sub_resource type="Gradient" id="Grad_embers"]
+colors = PackedColorArray(0.92, 0.32, 0.24, 0.4, 0.25, 0.12, 0.12, 0)
+
+[node name="Level03" type="Node2D"]
+script = ExtResource("1")
+level_index = 2
+camera_limit_left = 0
+camera_limit_top = -180
+camera_limit_right = 2944
+camera_limit_bottom = 680
+
+[node name="DarknessModulate" type="CanvasModulate" parent="."]
+color = Color(0.09, 0.07, 0.07, 1)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.22, 0.14)
+motion_mirroring = Vector2(1024, 0)
+
+[node name="SpriteA" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+modulate = Color(0.14, 0.1, 0.1, 1)
+position = Vector2(512, 220)
+texture = ExtResource("3")
+
+[node name="SpriteB" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+modulate = Color(0.14, 0.1, 0.1, 1)
+position = Vector2(1536, 220)
+texture = ExtResource("3")
+
+[node name="ChapelEmbers" type="CPUParticles2D" parent="."]
+position = Vector2(1500, 260)
+amount = 65
+lifetime = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(1500, 240)
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 10.0
+initial_velocity_max = 26.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Grad_embers")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAD///z/AAAGAAoAAAAuAPz/AAAGAAoAAAD///3/AAAGAAoAAAAuAP3/AAAGAAoAAAD///7/AAAGAAoAAAAuAP7/AAAGAAoAAAD/////AAAGAAoAAAAuAP//AAAGAAoAAAD//wAAAAAGAAoAAAAuAAAAAAAGAAoAAAD//wEAAAAGAAoAAAAuAAEAAAAGAAoAAAD//wIAAAAGAAoAAAAuAAIAAAAGAAoAAAD//wMAAAAGAAoAAAAuAAMAAAAGAAoAAAD//wQAAAAGAAoAAAAuAAQAAAAGAAoAAAD//wUAAAAGAAoAAAAuAAUAAAAGAAoAAAD//wYAAAAGAAoAAAAuAAYAAAAGAAoAAAD//wcAAAAGAAoAAAAuAAcAAAAGAAoAAAD//wgAAAAGAAoAAAAuAAgAAAAGAAoAAAD//wkAAAAGAAoAAAAuAAkAAAAGAAoAAAD//woAAAAGAAoAAAAuAAoAAAAGAAoAAAD//wsAAAAGAAoAAAAuAAsAAAAGAAoAAAADAP//AAAGAAoAAAAEAP//AAAGAAoAAAAIAP//AAAGAAoAAAAJAP//AAAGAAoAAAANAP//AAAGAAoAAAAOAP//AAAGAAoAAAASAP//AAAGAAoAAAATAP//AAAGAAoAAAAXAP//AAAGAAoAAAAYAP//AAAGAAoAAAAcAP//AAAGAAoAAAAdAP//AAAGAAoAAAAhAP//AAAGAAoAAAAiAP//AAAGAAoAAAAmAP//AAAGAAoAAAAnAP//AAAGAAoAAAArAP//AAAGAAoAAAAsAP//AAAGAAoAAAAcAPz/AAAGAAoAAAAcAP3/AAAGAAoAAAAcAP7/AAAGAAoAAAAcAP//AAAGAAoAAAAcAAAAAAAGAAoAAAAcAAEAAAAGAAoAAAAcAAIAAAAGAAoAAAAcAAMAAAAGAAoAAAAAAAYAAAAFAAsAAAAAAAcAAAAGAAoAAAAAAAgAAAAGAAoAAAAAAAkAAAAGAAoAAAAAAAoAAAAGAAoAAAAAAAsAAAAGAAoAAAABAAYAAAAFAAsAAAABAAcAAAAGAAoAAAABAAgAAAAGAAoAAAABAAkAAAAGAAoAAAABAAoAAAAGAAoAAAABAAsAAAAGAAoAAAACAAYAAAAFAAsAAAACAAcAAAAGAAoAAAACAAgAAAAGAAoAAAACAAkAAAAGAAoAAAACAAoAAAAGAAoAAAACAAsAAAAGAAoAAAADAAYAAAAFAAsAAAADAAcAAAAGAAoAAAADAAgAAAAGAAoAAAADAAkAAAAGAAoAAAADAAoAAAAGAAoAAAADAAsAAAAGAAoAAAAEAAYAAAAFAAsAAAAEAAcAAAAGAAoAAAAEAAgAAAAGAAoAAAAEAAkAAAAGAAoAAAAEAAoAAAAGAAoAAAAEAAsAAAAGAAoAAAAFAAYAAAAFAAsAAAAFAAcAAAAGAAoAAAAFAAgAAAAGAAoAAAAFAAkAAAAGAAoAAAAFAAoAAAAGAAoAAAAFAAsAAAAGAAoAAAAGAAYAAAAFAAsAAAAGAAcAAAAGAAoAAAAGAAgAAAAGAAoAAAAGAAkAAAAGAAoAAAAGAAoAAAAGAAoAAAAGAAsAAAAGAAoAAAAHAAcAAAAFAAsAAAAHAAgAAAAGAAoAAAAHAAkAAAAGAAoAAAAHAAoAAAAGAAoAAAAHAAsAAAAGAAoAAAAIAAcAAAAFAAsAAAAIAAgAAAAGAAoAAAAIAAkAAAAGAAoAAAAIAAoAAAAGAAoAAAAIAAsAAAAGAAoAAAAJAAUAAAAFAAwAAAAKAAUAAAAFAAsAAAALAAUAAAAFAAsAAAAMAAUAAAAFAAsAAAANAAUAAAAFAAsAAAAOAAUAAAAFAAoAAAAJAAYAAAAGAAoAAAAJAAcAAAAGAAoAAAAJAAgAAAAGAAoAAAAJAAkAAAAGAAoAAAAJAAoAAAAGAAoAAAAJAAsAAAAGAAoAAAAKAAYAAAAGAAoAAAAKAAcAAAAGAAoAAAAKAAgAAAAGAAoAAAAKAAkAAAAGAAoAAAAKAAoAAAAGAAoAAAAKAAsAAAAGAAoAAAALAAYAAAAGAAoAAAALAAcAAAAGAAoAAAALAAgAAAAGAAoAAAALAAkAAAAGAAoAAAALAAoAAAAGAAoAAAALAAsAAAAGAAoAAAAMAAYAAAAGAAoAAAAMAAcAAAAGAAoAAAAMAAgAAAAGAAoAAAAMAAkAAAAGAAoAAAAMAAoAAAAGAAoAAAAMAAsAAAAGAAoAAAANAAYAAAAGAAoAAAANAAcAAAAGAAoAAAANAAgAAAAGAAoAAAANAAkAAAAGAAoAAAANAAoAAAAGAAoAAAANAAsAAAAGAAoAAAAOAAYAAAAGAAoAAAAOAAcAAAAGAAoAAAAOAAgAAAAGAAoAAAAOAAkAAAAGAAoAAAAOAAoAAAAGAAoAAAAOAAsAAAAGAAoAAAAWAAYAAAAFAAwAAAAXAAYAAAAFAAsAAAAYAAYAAAAFAAsAAAAZAAYAAAAFAAsAAAAaAAYAAAAFAAsAAAAbAAYAAAAFAAsAAAAWAAcAAAAGAAoAAAAWAAgAAAAGAAoAAAAWAAkAAAAGAAoAAAAWAAoAAAAGAAoAAAAWAAsAAAAGAAoAAAAXAAcAAAAGAAoAAAAXAAgAAAAGAAoAAAAXAAkAAAAGAAoAAAAXAAoAAAAGAAoAAAAXAAsAAAAGAAoAAAAYAAcAAAAGAAoAAAAYAAgAAAAGAAoAAAAYAAkAAAAGAAoAAAAYAAoAAAAGAAoAAAAYAAsAAAAGAAoAAAAZAAcAAAAGAAoAAAAZAAgAAAAGAAoAAAAZAAkAAAAGAAoAAAAZAAoAAAAGAAoAAAAZAAsAAAAGAAoAAAAaAAcAAAAGAAoAAAAaAAgAAAAGAAoAAAAaAAkAAAAGAAoAAAAaAAoAAAAGAAoAAAAaAAsAAAAGAAoAAAAbAAcAAAAGAAoAAAAbAAgAAAAGAAoAAAAbAAkAAAAGAAoAAAAbAAoAAAAGAAoAAAAbAAsAAAAGAAoAAAAcAAYAAAACAAUAAAAcAAcAAAADAAQAAAAcAAgAAAADAAQAAAAcAAkAAAADAAQAAAAcAAoAAAADAAQAAAAcAAsAAAADAAQAAAAdAAYAAAACAAUAAAAdAAcAAAADAAQAAAAdAAgAAAADAAQAAAAdAAkAAAADAAQAAAAdAAoAAAADAAQAAAAdAAsAAAADAAQAAAAeAAYAAAACAAUAAAAeAAcAAAADAAQAAAAeAAgAAAADAAQAAAAeAAkAAAADAAQAAAAeAAoAAAADAAQAAAAeAAsAAAADAAQAAAAfAAYAAAACAAUAAAAfAAcAAAADAAQAAAAfAAgAAAADAAQAAAAfAAkAAAADAAQAAAAfAAoAAAADAAQAAAAfAAsAAAADAAQAAAAgAAYAAAACAAUAAAAgAAcAAAADAAQAAAAgAAgAAAADAAQAAAAgAAkAAAADAAQAAAAgAAoAAAADAAQAAAAgAAsAAAADAAQAAAAhAAYAAAACAAUAAAAhAAcAAAADAAQAAAAhAAgAAAADAAQAAAAhAAkAAAADAAQAAAAhAAoAAAADAAQAAAAhAAsAAAADAAQAAAAiAAYAAAACAAUAAAAiAAcAAAADAAQAAAAiAAgAAAADAAQAAAAiAAkAAAADAAQAAAAiAAoAAAADAAQAAAAiAAsAAAADAAQAAAAjAAYAAAACAAUAAAAjAAcAAAADAAQAAAAjAAgAAAADAAQAAAAjAAkAAAADAAQAAAAjAAoAAAADAAQAAAAjAAsAAAADAAQAAAAkAAYAAAACAAUAAAAkAAcAAAADAAQAAAAkAAgAAAADAAQAAAAkAAkAAAADAAQAAAAkAAoAAAADAAQAAAAkAAsAAAADAAQAAAAlAAYAAAACAAUAAAAlAAcAAAADAAQAAAAlAAgAAAADAAQAAAAlAAkAAAADAAQAAAAlAAoAAAADAAQAAAAlAAsAAAADAAQAAAAmAAYAAAACAAUAAAAmAAcAAAADAAQAAAAmAAgAAAADAAQAAAAmAAkAAAADAAQAAAAmAAoAAAADAAQAAAAmAAsAAAADAAQAAAAnAAYAAAACAAUAAAAnAAcAAAADAAQAAAAnAAgAAAADAAQAAAAnAAkAAAADAAQAAAAnAAoAAAADAAQAAAAnAAsAAAADAAQAAAAoAAYAAAACAAUAAAAoAAcAAAADAAQAAAAoAAgAAAADAAQAAAAoAAkAAAADAAQAAAAoAAoAAAADAAQAAAAoAAsAAAADAAQAAAApAAYAAAACAAUAAAApAAcAAAADAAQAAAApAAgAAAADAAQAAAApAAkAAAADAAQAAAApAAoAAAADAAQAAAApAAsAAAADAAQAAAAqAAYAAAACAAUAAAAqAAcAAAADAAQAAAAqAAgAAAADAAQAAAAqAAkAAAADAAQAAAAqAAoAAAADAAQAAAAqAAsAAAADAAQAAAArAAYAAAACAAUAAAArAAcAAAADAAQAAAArAAgAAAADAAQAAAArAAkAAAADAAQAAAArAAoAAAADAAQAAAArAAsAAAADAAQAAAAsAAYAAAACAAUAAAAsAAcAAAADAAQAAAAsAAgAAAADAAQAAAAsAAkAAAADAAQAAAAsAAoAAAADAAQAAAAsAAsAAAADAAQAAAAtAAYAAAACAAUAAAAtAAcAAAADAAQAAAAtAAgAAAADAAQAAAAtAAkAAAADAAQAAAAtAAoAAAADAAQAAAAtAAsAAAADAAQAAAAgAAQAAAAGAAEAAAAhAAQAAAAGAAAAAAAiAAQAAAAFAA8AAAAnAAQAAAAGAAEAAAAoAAQAAAAGAAAAAAApAAQAAAAFAA8AAAA=")
+tile_set = ExtResource("2")
+
+[node name="Player" parent="." instance=ExtResource("4")]
+position = Vector2(128, 384)
+
+[node name="Inscriptions" type="Node2D" parent="."]
+
+[node name="Tablet1" parent="Inscriptions" instance=ExtResource("21")]
+position = Vector2(192, 384)
+inscription_title = "NAVE OF THE FORSAKEN"
+inscription_text = "Light the chapel braziers as you advance; when the Warden wakes, the iron gate seals behind you."
+
+[node name="Tablet2" parent="Inscriptions" instance=ExtResource("21")]
+position = Vector2(1472, 384)
+inscription_title = "BEFORE THE PENITENT'S THRONE"
+inscription_text = "Tend your wick at the Blood Altar if desperate. Only the Warden's fall opens the Sanctuary Gate."
+
+[node name="Braziers" type="Node2D" parent="."]
+
+[node name="StartBrazier" parent="Braziers" instance=ExtResource("22")]
+position = Vector2(140, 384)
+start_lit = true
+
+[node name="BrazierMid" parent="Braziers" instance=ExtResource("22")]
+position = Vector2(736, 320)
+
+[node name="BrazierArenaLeft" parent="Braziers" instance=ExtResource("22")]
+position = Vector2(2112, 256)
+
+[node name="BrazierArenaRight" parent="Braziers" instance=ExtResource("22")]
+position = Vector2(2560, 256)
+
+[node name="BloodAltar" parent="." instance=ExtResource("23")]
+position = Vector2(1696, 384)
+
+[node name="ArenaGate" parent="." instance=ExtResource("24")]
+position = Vector2(1824, 384)
+start_open = true
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Spring1" parent="Platforms" instance=ExtResource("10")]
+position = Vector2(416, 384)
+
+[node name="MovingPlatform1" parent="Platforms" instance=ExtResource("9")]
+position = Vector2(1040, 340)
+move_offset = Vector2(240, 0)
+travel_time = 2.4
+
+[node name="Crumble1" parent="Platforms" instance=ExtResource("26")]
+position = Vector2(1376, 350)
+
+[node name="WeaponCrate" parent="Platforms" instance=ExtResource("11")]
+position = Vector2(288, 384)
+drop_type = 4
+weapon_drop = ExtResource("12")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Flyer1" parent="Enemies" instance=ExtResource("5")]
+position = Vector2(768, 190)
+patrol_width = 100.0
+
+[node name="Shooter1" parent="Enemies" instance=ExtResource("6")]
+position = Vector2(864, 320)
+
+[node name="ShieldKnight1" parent="Enemies" instance=ExtResource("7")]
+position = Vector2(672, 320)
+
+[node name="Flyer2" parent="Enemies" instance=ExtResource("5")]
+position = Vector2(1248, 200)
+patrol_width = 90.0
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Oil1" parent="Pickups" instance=ExtResource("14")]
+position = Vector2(704, 260)
+
+[node name="Ammo1" parent="Pickups" instance=ExtResource("15")]
+position = Vector2(1184, 260)
+
+[node name="Oil2" parent="Pickups" instance=ExtResource("14")]
+position = Vector2(1744, 344)
+
+[node name="Ammo2" parent="Pickups" instance=ExtResource("15")]
+position = Vector2(1616, 344)
+
+[node name="Heart1" parent="Pickups" instance=ExtResource("16")]
+position = Vector2(1536, 344)
+
+[node name="Ammo3" parent="Pickups" instance=ExtResource("15")]
+position = Vector2(2144, 210)
+
+[node name="Oil3" parent="Pickups" instance=ExtResource("14")]
+position = Vector2(2592, 210)
+
+[node name="Relic1" parent="Pickups" instance=ExtResource("13")]
+position = Vector2(640, 260)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Pendulum1" parent="Hazards" instance=ExtResource("25")]
+position = Vector2(1216, 110)
+swing_angle_deg = 58.0
+swing_speed = 2.2
+
+[node name="Spikes1" parent="Hazards" instance=ExtResource("17")]
+position = Vector2(480, 448)
+
+[node name="Spikes2" parent="Hazards" instance=ExtResource("17")]
+position = Vector2(544, 448)
+
+[node name="KillZone" parent="Hazards" instance=ExtResource("18")]
+position = Vector2(1200, 740)
+
+[node name="Checkpoint" parent="." instance=ExtResource("19")]
+position = Vector2(1568, 384)
+
+[node name="BossWarden" parent="." instance=ExtResource("8")]
+position = Vector2(2464, 384)
+arena_left_x = 1868.0
+arena_right_x = 2780.0
+
+[node name="LevelGoal" parent="." instance=ExtResource("20")]
+position = Vector2(2848, 384)
+start_locked = true
+
+[node name="GothicAtmosphere" parent="." instance=ExtResource("27")]
+
+[node name="HUD" parent="." instance=ExtResource("28")]
+
+[connection signal="started" from="BossWarden" to="ArenaGate" method="close_gate"]
+[connection signal="defeated" from="BossWarden" to="ArenaGate" method="open_gate"]
+[connection signal="defeated" from="BossWarden" to="LevelGoal" method="unlock"]

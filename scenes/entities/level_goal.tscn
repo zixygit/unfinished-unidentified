@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/level_goal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_door_closed"]
+atlas = ExtResource("2")
+region = Rect2(144, 176, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_door_open"]
+atlas = ExtResource("2")
+region = Rect2(192, 160, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_goal"]
+size = Vector2(56, 72)
+
+[node name="LevelGoal" type="Area2D"]
+z_index = 1
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="DoorSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.82, 0.74, 0.62, 1)
+position = Vector2(0, -36)
+scale = Vector2(4.5, 4.5)
+texture = SubResource("Atlas_door_closed")
+
+[node name="DoorOpenSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+modulate = Color(1, 0.88, 0.62, 1)
+position = Vector2(0, -36)
+scale = Vector2(4.5, 4.5)
+texture = SubResource("Atlas_door_open")
+
+[node name="GateLight" type="PointLight2D" parent="."]
+position = Vector2(0, -38)
+color = Color(0.95, 0.62, 0.3, 1)
+energy = 1.15
+shadow_enabled = true
+texture = ExtResource("3")
+texture_scale = 1.45
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = SubResource("Rect_goal")

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dq6xjekoqgx3y"]
+
+[ext_resource type="Script" uid="uid://c6yq2ap0m5io8" path="res://scripts/entities/weapon_pickup.gd" id="1"]
+[ext_resource type="Theme" uid="uid://cbusw5nfvun5s" path="res://assets/art/ui/game_theme.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://duqoqk7khgy7q" path="res://assets/art/items/spritesheet_items.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_default"]
+atlas = ExtResource("3")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="CircleShape2D" id="Circle_wp"]
+radius = 22.0
+
+[sub_resource type="Gradient" id="Grad_wp"]
+colors = PackedColorArray(0.45, 0.95, 1, 1, 0.45, 0.95, 1, 0)
+
+[node name="WeaponPickup" type="Area2D" unique_id=93161409]
+z_index = 2
+collision_layer = 4
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2008440449]
+scale = Vector2(0.44, 0.44)
+texture = SubResource("Atlas_default")
+
+[node name="Label" type="Label" parent="." unique_id=1763565288]
+offset_left = -70.0
+offset_top = -50.0
+offset_right = 70.0
+offset_bottom = -28.0
+theme = ExtResource("2")
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Weapon"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558603280]
+shape = SubResource("Circle_wp")
+
+[node name="PickupParticles" type="CPUParticles2D" parent="." unique_id=1244125445]
+emitting = false
+amount = 18
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.95
+spread = 180.0
+gravity = Vector2(0, 80)
+initial_velocity_min = 60.0
+initial_velocity_max = 150.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Grad_wp")

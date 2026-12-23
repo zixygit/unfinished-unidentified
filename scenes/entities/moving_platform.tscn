@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/moving_platform.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="Atlas_left"]
+atlas = ExtResource("2")
+region = Rect2(16, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_right"]
+atlas = ExtResource("2")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_plat"]
+size = Vector2(128, 22)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_layer = 8
+collision_mask = 0
+sync_to_physics = true
+script = ExtResource("1")
+
+[node name="TileLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.84, 0.72, 0.6, 1)
+position = Vector2(-32, 0)
+scale = Vector2(4.0, 2.5)
+texture = SubResource("Atlas_left")
+
+[node name="TileRight" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.84, 0.72, 0.6, 1)
+position = Vector2(32, 0)
+scale = Vector2(4.0, 2.5)
+texture = SubResource("Atlas_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("Rect_plat")
+one_way_collision = true

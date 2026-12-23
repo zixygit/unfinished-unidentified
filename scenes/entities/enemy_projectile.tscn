@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/enemy_projectile.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+
+[sub_resource type="AtlasTexture" id="Atlas_bolt"]
+atlas = ExtResource("2")
+region = Rect2(448, 176, 16, 16)
+
+[sub_resource type="CircleShape2D" id="Circle_ep"]
+radius = 10.0
+
+[node name="EnemyProjectile" type="Area2D" groups=["hazards"]]
+z_index = 4
+collision_layer = 32
+collision_mask = 17
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.95, 0.28, 0.26, 1)
+scale = Vector2(2.4, 2.4)
+texture = SubResource("Atlas_bolt")
+
+[node name="BoltGlow" type="PointLight2D" parent="."]
+color = Color(0.95, 0.24, 0.2, 1)
+energy = 0.8
+texture = ExtResource("3")
+texture_scale = 0.55
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_ep")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 2.8
+one_shot = true
+autostart = true

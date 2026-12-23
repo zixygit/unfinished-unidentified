@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/slash_effect.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="Atlas_slash1"]
+atlas = ExtResource("2")
+region = Rect2(400, 176, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_slash2"]
+atlas = ExtResource("2")
+region = Rect2(416, 176, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slash"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_slash1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_slash2")
+}],
+"loop": false,
+"name": &"slash",
+"speed": 18.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_slash"]
+size = Vector2(56, 48)
+
+[node name="SlashEffect" type="Area2D"]
+z_index = 6
+collision_layer = 0
+collision_mask = 50
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.95, 0.86, 0.68, 1)
+scale = Vector2(3.8, 3.8)
+sprite_frames = SubResource("SpriteFrames_slash")
+animation = &"slash"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_slash")
