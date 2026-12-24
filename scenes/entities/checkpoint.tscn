@@ -1,29 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/entities/checkpoint.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/props/checkpoint_shrine_unlit.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/props/checkpoint_shrine.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
-
-[sub_resource type="AtlasTexture" id="Atlas_lit1"]
-atlas = ExtResource("2")
-region = Rect2(64, 240, 16, 16)
-
-[sub_resource type="AtlasTexture" id="Atlas_lit2"]
-atlas = ExtResource("2")
-region = Rect2(80, 240, 16, 16)
-
-[sub_resource type="AtlasTexture" id="Atlas_unlit"]
-atlas = ExtResource("2")
-region = Rect2(48, 240, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_shrine"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Atlas_lit1")
-}, {
-"duration": 1.0,
-"texture": SubResource("Atlas_lit2")
+"texture": ExtResource("4")
 }],
 "loop": true,
 "name": &"active",
@@ -31,7 +17,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Atlas_unlit")
+"texture": ExtResource("2")
 }],
 "loop": false,
 "name": &"idle",
@@ -51,10 +37,10 @@ collision_mask = 1
 script = ExtResource("1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-texture_filter = 1
-modulate = Color(0.95, 0.82, 0.62, 1)
-position = Vector2(0, -30)
-scale = Vector2(3.8, 3.8)
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+position = Vector2(0, -40.1)
+scale = Vector2(0.34, 0.34)
 sprite_frames = SubResource("SpriteFrames_shrine")
 animation = &"idle"
 

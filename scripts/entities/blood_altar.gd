@@ -37,7 +37,7 @@ func _offer_blood() -> void:
 		burst.emitting = true
 		altar_light.color = Color(1.0, 0.72, 0.3, 1.0)
 		altar_light.energy = 1.8
-		sprite.modulate = Color(0.55, 0.45, 0.4, 1.0)
+		sprite.modulate = Color(0.62, 0.54, 0.50, 1.0)
 		GameManager.spawn_floating_text(global_position + Vector2(0.0, -58.0), "FLAME RESTORED +4 SHOT", Color(1.0, 0.82, 0.38, 1.0))
 	elif GameManager.spend_relics(2):
 		_used = true
@@ -51,7 +51,7 @@ func _offer_blood() -> void:
 		burst.emitting = true
 		altar_light.color = Color(1.0, 0.78, 0.38, 1.0)
 		altar_light.energy = 1.7
-		sprite.modulate = Color(0.55, 0.45, 0.4, 1.0)
+		sprite.modulate = Color(0.62, 0.54, 0.50, 1.0)
 		GameManager.spawn_floating_text(global_position + Vector2(0.0, -58.0), "+1 BODY & +50% FLAME", Color(1.0, 0.84, 0.42, 1.0))
 	else:
 		AudioManager.play_sfx("flintlock_dry", 0.8)

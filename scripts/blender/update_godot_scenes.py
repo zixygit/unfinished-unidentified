@@ -7,6 +7,9 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 # (name, cam_y, cam_z, key_color, fill_color)
 MODELS = [
+    # Hero
+    ("aldric", 1.35, 3.8, (1.0, 0.86, 0.64), (0.48, 0.36, 0.34)),
+    ("aldric_corrupted", 1.35, 3.8, (0.68, 1.0, 0.64), (0.28, 0.58, 0.30)),
     # Boss & Creeps
     ("iron_executioner", 1.5, 4.6, (1.0, 0.78, 0.50), (0.72, 0.24, 0.20)),
     ("iron_executioner_enraged", 1.5, 4.6, (1.0, 0.56, 0.30), (0.95, 0.20, 0.14)),

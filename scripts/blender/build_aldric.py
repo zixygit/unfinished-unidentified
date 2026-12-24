@@ -89,11 +89,11 @@ def build_aldric(corrupted=False):
     name = "aldric_corrupted" if corrupted else "aldric"
 
     if corrupted:
-        armor = ml.get_pbr_mat("AL_CorrArmor", "rusted_iron", metallic=0.72, tint=(0.62, 0.92, 0.65), normal_strength=1.2, uv_scale=1.2)
-        dark = ml.get_pbr_mat("AL_CorrDark", "dark_iron", metallic=0.78, tint=(0.55, 0.78, 0.58), normal_strength=1.1, uv_scale=1.3)
-        steel = ml.get_pbr_mat("AL_CorrSteel", "blade_steel", metallic=0.88, tint=(0.72, 1.05, 0.75), emission_color=(0.14, 0.42, 0.16), emission_strength=0.35, normal_strength=0.95, uv_scale=1.2)
-        crimson = ml.get_pbr_mat("AL_CorrScarf", "crimson_cloth", metallic=0.0, tint=(0.55, 0.85, 0.52), normal_strength=1.0, uv_scale=1.4)
-        cloak = ml.get_pbr_mat("AL_CorrCloak", "ash_cloth", metallic=0.0, tint=(0.45, 0.62, 0.46), normal_strength=1.15, uv_scale=1.3)
+        armor = ml.get_pbr_mat("AL_CorrArmor", "rusted_iron", metallic=0.72, tint=(0.54, 0.78, 0.56), normal_strength=1.2, uv_scale=1.2)
+        dark = ml.get_pbr_mat("AL_CorrDark", "dark_iron", metallic=0.78, tint=(0.48, 0.68, 0.50), normal_strength=1.1, uv_scale=1.3)
+        steel = ml.get_pbr_mat("AL_CorrSteel", "blade_steel", metallic=0.88, tint=(0.62, 0.88, 0.64), emission_color=(0.10, 0.34, 0.14), emission_strength=0.18, normal_strength=0.95, uv_scale=1.2)
+        crimson = ml.get_pbr_mat("AL_CorrScarf", "crimson_cloth", metallic=0.0, tint=(0.45, 0.68, 0.44), normal_strength=1.0, uv_scale=1.4)
+        cloak = ml.get_pbr_mat("AL_CorrCloak", "ash_cloth", metallic=0.0, tint=(0.40, 0.54, 0.42), normal_strength=1.15, uv_scale=1.3)
         eye_m = M["eye_green"]
     else:
         armor = ml.get_pbr_mat("AL_Armor", "blade_steel", metallic=0.84, tint=(0.86, 0.79, 0.70), normal_strength=1.1, uv_scale=1.2)
@@ -103,7 +103,7 @@ def build_aldric(corrupted=False):
         cloak = M["ash_cloth"]
         eye_m = M["void"]
 
-    skin = ml.get_pbr_mat("AL_Skin", base_color=(0.58, 0.44, 0.36) if not corrupted else (0.38, 0.46, 0.36), roughness=0.68, metallic=0.0)
+    skin = ml.get_pbr_mat("AL_Skin", base_color=(0.42, 0.31, 0.25) if not corrupted else (0.28, 0.35, 0.27), roughness=0.78, metallic=0.0)
     leather = M["leather"]
     gold = M["gold"]
 
@@ -142,9 +142,9 @@ def build_aldric(corrupted=False):
     # Leather cross-strap bandolier
     parts.append(ml.make_tube("al_band", [(-0.22, -0.15, 1.56), (0.04, -0.21, 1.34), (0.22, -0.16, 1.08)], 0.022, segs=6, mat=leather))
 
-    # 4. Layered weathered steel pauldrons (sleek knightly profile, faithful to hero_idle.png!)
-    parts.extend(ml.make_pauldron("al_pL", side=1, center=(0.33, 0.0, 1.54), scale=0.86, spikes=0, mat=armor, rim_mat=steel, seed=1))
-    parts.extend(ml.make_pauldron("al_pR", side=-1, center=(-0.33, 0.0, 1.54), scale=0.86, spikes=0, mat=armor, rim_mat=steel, seed=2))
+    # 4. Layered weathered steel pauldrons seated flush onto shoulders (zero gap!)
+    parts.extend(ml.make_pauldron("al_pL", side=1, center=(0.29, 0.0, 1.48), scale=0.92, spikes=0, mat=armor, rim_mat=steel, seed=1))
+    parts.extend(ml.make_pauldron("al_pR", side=-1, center=(-0.29, 0.0, 1.48), scale=0.92, spikes=0, mat=armor, rim_mat=steel, seed=2))
 
     # 5. Thick crimson neck scarf cowl + billowing wind-swept tail + tattered dark ash cloak!
     sc_pts = ml.catmull_rom([(-0.21, 0.0, 1.66), (-0.16, -0.19, 1.60), (0, -0.22, 1.57), (0.16, -0.19, 1.60), (0.21, 0.0, 1.66), (0, 0.19, 1.70), (-0.21, 0.0, 1.66)], 3)
@@ -178,28 +178,31 @@ def build_aldric(corrupted=False):
             sx *= 0.88
         return (x * sx, y * sy, z * sz)
 
-    parts.append(ml.make_sphere_deformed("al_helm", loc=(0, -0.01, 1.88), rot=(0.08, 0, 0), subdiv=3, deform_fn=sallet_def, mat=armor))
-    # Sharp visor slit shadow strip & lower bevor cheekplate
-    parts.append(ml.make_beveled_box("al_visor_brow", loc=(0, -0.21, 1.86), rot=(0.24, 0, 0), size=(0.23, 0.10, 0.042), bevel=0.010, mat=steel))
-    parts.append(ml.make_beveled_box("al_visor_slit", loc=(0, -0.185, 1.835), size=(0.20, 0.03, 0.020), bevel=0.002, mat=eye_m))
-    # Central dorsal crest ridge running over helmet crown
-    crest_pts = ml.catmull_rom([(0, -0.20, 1.89), (0, -0.10, 2.04), (0, 0.08, 2.02), (0, 0.24, 1.82)], 3)
+    parts.append(ml.make_sphere_deformed("al_helm", loc=(0, -0.01, 1.88), rot=(0.14, 0, 0), subdiv=3, deform_fn=sallet_def, mat=armor))
+    # Angled medieval sallet visor hooding eyes tightly + cheek guards + lower chin jaw exposed!
+    parts.append(ml.make_beveled_box("al_visor_brow", loc=(0, -0.155, 1.835), rot=(0.72, 0, 0), size=(0.25, 0.14, 0.095), bevel=0.016, mat=steel))
+    parts.append(ml.make_beveled_box("al_visor_slit", loc=(0, -0.190, 1.805), rot=(0.18, 0, 0), size=(0.20, 0.032, 0.022), bevel=0.002, mat=eye_m))
+    for s in (-1, 1):
+        parts.append(ml.make_beveled_box(f"al_cheek_{s}", loc=(s * 0.115, -0.09, 1.77), rot=(0.22, s * -0.18, s * 0.25), size=(0.045, 0.14, 0.12), bevel=0.008, mat=armor))
+    # Subtle grim mouth/chin shadow & central dorsal crest ridge
+    parts.append(ml.make_beveled_box("al_mouth", loc=(0, -0.165, 1.735), size=(0.068, 0.018, 0.010), bevel=0.002, mat=dark))
+    crest_pts = ml.catmull_rom([(0, -0.18, 1.90), (0, -0.09, 2.04), (0, 0.08, 2.02), (0, 0.24, 1.82)], 3)
     parts.append(ml.make_tube("al_crest", crest_pts, [0.014, 0.024, 0.020, 0.012], segs=6, mat=steel))
 
-    # 7. Articulated armored arms (right gripping notched greatsword, left clenched ready)
-    parts.extend(_armored_arm("al_armR", -1, (-0.34, 0.0, 1.48), (-0.42, 0.05, 1.15), (-0.34, -0.16, 0.90),
-                              upper_r=0.082, fore_r=0.072, armor_mat=armor, dark_mat=dark, rim_mat=steel))
-    parts.extend(ml.make_hand_clawed("al_handR", (-0.34, -0.16, 0.90), down=(0.0, -0.45, -0.88), scale=0.72, claw_len=0.03, mat=dark))
+    # 7. Articulated armored arms tucked snugly inside pauldrons
+    parts.extend(_armored_arm("al_armR", -1, (-0.30, 0.0, 1.46), (-0.38, 0.04, 1.15), (-0.33, -0.15, 0.90),
+                              upper_r=0.086, fore_r=0.074, armor_mat=armor, dark_mat=dark, rim_mat=steel))
+    parts.extend(ml.make_hand_clawed("al_handR", (-0.33, -0.15, 0.90), down=(0.0, -0.45, -0.88), scale=0.72, claw_len=0.03, mat=dark))
 
-    parts.extend(_armored_arm("al_armL", 1, (0.34, 0.0, 1.48), (0.42, -0.02, 1.16), (0.34, -0.20, 0.92),
-                              upper_r=0.082, fore_r=0.072, armor_mat=armor, dark_mat=dark, rim_mat=steel))
-    parts.extend(ml.make_hand_clawed("al_handL", (0.34, -0.20, 0.92), down=(0.0, -0.45, -0.88), scale=0.72, claw_len=0.03, mat=dark))
+    parts.extend(_armored_arm("al_armL", 1, (0.30, 0.0, 1.46), (0.38, -0.02, 1.16), (0.33, -0.18, 0.92),
+                              upper_r=0.086, fore_r=0.074, armor_mat=armor, dark_mat=dark, rim_mat=steel))
+    parts.extend(ml.make_hand_clawed("al_handL", (0.33, -0.18, 0.92), down=(0.0, -0.45, -0.88), scale=0.72, claw_len=0.03, mat=dark))
 
     # 8. Notched iron greatsword held low-back-angled (iconic Berserk/hero_idle silhouette!)
     gs_parts = _build_greatsword(M if not corrupted else {**M, "blade_steel": steel, "dark_iron": dark}, scale=0.92, prefix="al_gs")
     gs_xf = (
-        Matrix.Translation((-0.34, -0.16, 0.88))
-        @ Euler((0.0, 0.0, 0.14), "XYZ").to_matrix().to_4x4()
+        Matrix.Translation((-0.34, -0.19, 0.84))
+        @ Euler((0.0, 0.0, 0.12), "XYZ").to_matrix().to_4x4()
         @ Euler((-2.25, 0.0, 0.0), "XYZ").to_matrix().to_4x4()
         @ Euler((0.0, 0.0, 1.5708), "XYZ").to_matrix().to_4x4()
     )

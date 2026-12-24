@@ -33,7 +33,7 @@ func take_damage(amount: int = 1, _knockback_dir: float = 0.0) -> void:
 	AudioManager.play_sfx("enemy_hit", 1.1)
 	sprite.modulate = Color(1.8, 1.3, 0.9, 1.0)
 	var tween := create_tween()
-	tween.tween_property(sprite, ^"modulate", Color(0.68, 0.58, 0.5, 1.0), 0.12)
+	tween.tween_property(sprite, ^"modulate", Color(1.0, 1.0, 1.0, 1.0), 0.12)
 	if _health <= 0:
 		_break_open()
 

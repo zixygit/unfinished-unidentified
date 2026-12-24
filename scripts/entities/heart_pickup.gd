@@ -4,6 +4,7 @@ extends Area2D
 
 var _collected: bool = false
 var _base_y: float = 0.0
+var _base_scale: Vector2 = Vector2(0.18, 0.18)
 var _time: float = 0.0
 
 @onready var sprite := $Sprite2D as Sprite2D
@@ -12,6 +13,7 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	_base_y = sprite.position.y
+	_base_scale = sprite.scale
 	body_entered.connect(_on_body_entered)
 
 
@@ -20,8 +22,8 @@ func _process(delta: float) -> void:
 		return
 	_time += delta * 3.0
 	sprite.position.y = _base_y + sin(_time) * 4.0
-	var pulse: float = 0.38 + sin(_time * 1.5) * 0.03
-	sprite.scale = Vector2(pulse, pulse)
+	var pulse: float = 1.0 + sin(_time * 1.5) * 0.08
+	sprite.scale = _base_scale * pulse
 
 
 func _on_body_entered(body: Node2D) -> void:
