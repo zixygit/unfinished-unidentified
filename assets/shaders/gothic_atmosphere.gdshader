@@ -3,6 +3,7 @@ shader_type canvas_item;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 
 uniform float despair_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float trauma_flash : hint_range(0.0, 1.0) = 0.0;
 uniform float grain_strength : hint_range(0.0, 0.15) = 0.032;
 uniform float contrast : hint_range(0.8, 1.6) = 1.16;
 uniform float sepia_mix : hint_range(0.0, 1.0) = 0.58;
@@ -38,8 +39,9 @@ void fragment() {
 	float vig = smoothstep(inner_r, outer_r, dist);
 	col *= mix(1.0, 0.14, vig);
 
-	// Subtle crimson edge dread at low Mind/Torchlight
-	col.r += vig * despair_amount * 0.09;
+	// Subtle crimson edge dread & impact trauma at low Mind/Torchlight or wounds
+	col.r += vig * (despair_amount * 0.11 + trauma_flash * 0.28);
+	col.gb *= (1.0 - trauma_flash * vig * 0.22);
 
 	// Fine animated film grain
 	float grain = (hash12(FRAGCOORD.xy + fract(TIME * 43.0) * 100.0) - 0.5) * grain_strength;

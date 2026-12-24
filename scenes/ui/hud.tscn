@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://assets/art/ui/game_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/hero/portrait_healthy.png" id="5"]
 
 [sub_resource type="AtlasTexture" id="Atlas_heart1"]
 atlas = ExtResource("3")
@@ -43,6 +44,18 @@ border_color = Color(0.45, 0.28, 0.22, 1)
 [sub_resource type="StyleBoxFlat" id="Boss_fill"]
 bg_color = Color(0.76, 0.16, 0.18, 1)
 
+[sub_resource type="StyleBoxFlat" id="Portrait_frame"]
+bg_color = Color(0.08, 0.06, 0.06, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.46, 0.34, 0.26, 1)
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
 layer = 50
@@ -61,6 +74,20 @@ theme_override_constants/margin_right = 12
 [node name="TopBar" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 14
+
+[node name="PortraitFrame" type="PanelContainer" parent="MarginContainer/TopBar"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("Portrait_frame")
+
+[node name="PortraitRect" type="TextureRect" parent="MarginContainer/TopBar/PortraitFrame"]
+texture_filter = 2
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/TopBar"]
 layout_mode = 2
@@ -173,6 +200,13 @@ horizontal_alignment = 1
 [node name="RightBox" type="HBoxContainer" parent="MarginContainer/TopBar"]
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="FlaskLabel" type="Label" parent="MarginContainer/TopBar/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.48, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "FLASK: 2/2"
+vertical_alignment = 1
 
 [node name="RelicsLabel" type="Label" parent="MarginContainer/TopBar/RightBox"]
 layout_mode = 2
@@ -312,7 +346,7 @@ theme_override_constants/separation = 3
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.34, 0.3, 1)
 theme_override_font_sizes/font_size = 14
-text = "THE PENITENT WARDEN"
+text = "THE IRON EXECUTIONER"
 horizontal_alignment = 1
 
 [node name="BossHealthBar" type="ProgressBar" parent="BossBarContainer/VBoxContainer"]
@@ -320,8 +354,8 @@ custom_minimum_size = Vector2(400, 14)
 layout_mode = 2
 theme_override_styles/background = SubResource("Boss_bg")
 theme_override_styles/fill = SubResource("Boss_fill")
-max_value = 24.0
-value = 24.0
+max_value = 28.0
+value = 28.0
 show_percentage = false
 
 [node name="PauseMenu" parent="." instance=ExtResource("4")]

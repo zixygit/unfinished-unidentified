@@ -15,3 +15,5 @@ extends Resource
 @export var accent_color: Color = Color(0.45, 0.95, 0.55, 1.0)
 @export var sprite_frames: SpriteFrames
 @export var portrait_texture: Texture2D
+@export var portrait_wounded_texture: Texture2D
+@export var portrait_low_mind_texture: Texture2D

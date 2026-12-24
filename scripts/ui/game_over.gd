@@ -8,7 +8,7 @@ extends Control
 
 func _ready() -> void:
 	var info: Dictionary = GameManager.get_current_level_info()
-	info_label.text = "Swallowed by %s\nResolve Score: %d" % [info["name"], GameManager.score]
+	info_label.text = "The Mire-Whisper takes another hollow into %s.\nResolve Score: %d" % [info["name"], GameManager.score]
 	checkpoint_button.visible = GameManager.has_checkpoint
 	if checkpoint_button.visible:
 		checkpoint_button.grab_focus()

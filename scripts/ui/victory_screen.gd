@@ -6,7 +6,7 @@ extends Control
 
 
 func _ready() -> void:
-	summary_label.text = "The Abyssal Chapel falls silent.\nYour lone flame endured the dark.\n\nRelics Claimed: %d\nFinal Resolve: %d" % [
+	summary_label.text = "Halvar's weeping mask shatters onto the flagstones.\nThe Eclipse fractures above Verenhold at cold gray dawn.\n\nNo savior left this chapel — only an Unburnt bearing iron and scars.\n\nRelics Claimed: %d   |   Final Resolve: %d" % [
 		GameManager.total_relics,
 		GameManager.score,
 	]

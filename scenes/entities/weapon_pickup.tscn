@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dq6xjekoqgx3y"]
 
 [ext_resource type="Script" uid="uid://c6yq2ap0m5io8" path="res://scripts/entities/weapon_pickup.gd" id="1"]
-[ext_resource type="Theme" uid="uid://cbusw5nfvun5s" path="res://assets/art/ui/game_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://assets/art/ui/game_theme.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://duqoqk7khgy7q" path="res://assets/art/items/spritesheet_items.png" id="3"]
 
 [sub_resource type="AtlasTexture" id="Atlas_default"]

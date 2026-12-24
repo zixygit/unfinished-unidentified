@@ -53,6 +53,16 @@ theme_override_font_sizes/font_size = 24
 text = "RESPITE IN SHADOW"
 horizontal_alignment = 1
 
+[node name="ControlsLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "Move A/D · Jump Space · Cleave J/LMB · Shoot U/RMB
+Roll Shift/C · Flask F · Drop S+Space · Up-slash W+J
+Air down-thrust S+J · Interact E · Weapon Q"
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Resume Descent"

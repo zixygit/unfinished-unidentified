@@ -109,8 +109,8 @@ animations = [{
 [resource]
 script = ExtResource("1")
 character_id = "plague_scout"
-display_name = "Shrouded Zealot"
-description = "Swift hooded stalker with longer dodge roll; frail in shadow."
+display_name = "Mireille, Plague Scout"
+description = "Half-blind apothecary of the outer ward; desperate roll, frail flesh."
 max_health = 3
 walk_speed = 325.0
 jump_velocity = -765.0

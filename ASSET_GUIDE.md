@@ -1,4 +1,4 @@
-# Asset Swap & Drop-In Guide — Wick & Iron
+# Asset Swap & Drop-In Guide — Wicked Iron
 
 This project decouples gameplay logic from art/audio assets and enforces **global nearest-neighbor pixel filtering** (`textures/canvas_textures/default_texture_filter=0` in `project.godot`) so mixed CC0 / free dark-gothic packs blend cleanly beneath a single `CanvasModulate` + `PointLight2D` + parchment/vignette post-processing shader stack.
 

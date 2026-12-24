@@ -6,6 +6,7 @@ signal health_changed(current: int, max_health: int)
 signal torch_changed(current: float, max_torch: float)
 signal affliction_changed(afflicted: bool)
 signal ammo_changed(current: int, max_ammo: int)
+signal flasks_changed(current: int, max_flasks: int)
 signal relics_changed(relics: int)
 signal score_changed(score: int)
 signal level_changed(level_index: int, level_name: String)
@@ -27,6 +28,7 @@ const DEFAULT_MAX_HEALTH: int = 3
 const DEFAULT_MAX_TORCH: float = 100.0
 const DEFAULT_MAX_AMMO: int = 8
 const STARTING_AMMO: int = 6
+const DEFAULT_MAX_FLASKS: int = 2
 
 const SCORE_PER_RELIC: int = 150
 const SCORE_PER_ENEMY: int = 250
@@ -93,6 +95,8 @@ var max_torchlight: float = DEFAULT_MAX_TORCH
 var is_afflicted: bool = false
 var ammo: int = STARTING_AMMO
 var max_ammo: int = DEFAULT_MAX_AMMO
+var flasks: int = DEFAULT_MAX_FLASKS
+var max_flasks: int = DEFAULT_MAX_FLASKS
 var total_relics: int = 0
 var level_relics: int = 0
 var score: int = 0
@@ -223,6 +227,7 @@ func start_new_game(start_level: int = 0) -> void:
 	torchlight = max_torchlight
 	is_afflicted = false
 	ammo = STARTING_AMMO
+	flasks = max_flasks
 	has_checkpoint = false
 	checkpoint_position = Vector2.ZERO
 	_reset_weapons()
@@ -254,6 +259,7 @@ func load_level(level_idx: int, keep_checkpoint: bool = false) -> void:
 	health = max_health
 	torchlight = max_torchlight
 	is_afflicted = false
+	flasks = max_flasks
 	_darkness_hurt_timer = 0.0
 	_heartbeat_timer = 0.0
 	is_player_dying = false
@@ -270,6 +276,7 @@ func load_level(level_idx: int, keep_checkpoint: bool = false) -> void:
 	torch_changed.emit(torchlight, max_torchlight)
 	affliction_changed.emit(false)
 	ammo_changed.emit(ammo, max_ammo)
+	flasks_changed.emit(flasks, max_flasks)
 	relics_changed.emit(total_relics)
 	score_changed.emit(score)
 	weapon_changed.emit(get_current_weapon())
@@ -328,6 +335,14 @@ func add_relic(amount: int = 1) -> void:
 	relics_changed.emit(total_relics)
 
 
+func spend_relics(amount: int) -> bool:
+	if amount <= 0 or total_relics < amount:
+		return false
+	total_relics -= amount
+	relics_changed.emit(total_relics)
+	return true
+
+
 func add_coin(amount: int = 1) -> void:
 	add_relic(amount)
 
@@ -340,6 +355,15 @@ func add_score(points: int) -> void:
 func heal_player(amount: int = 1) -> void:
 	health = clampi(health + amount, 0, max_health)
 	health_changed.emit(health, max_health)
+
+
+func use_flask() -> bool:
+	if flasks <= 0 or health <= 0 or health >= max_health:
+		return false
+	flasks -= 1
+	flasks_changed.emit(flasks, max_flasks)
+	heal_player(1)
+	return true
 
 
 func damage_player(amount: int = 1) -> bool:
@@ -359,6 +383,9 @@ func set_checkpoint(world_pos: Vector2) -> void:
 	add_torchlight(40.0)
 	if ammo < 4:
 		add_ammo(4 - ammo)
+	if flasks < max_flasks:
+		flasks = max_flasks
+		flasks_changed.emit(flasks, max_flasks)
 	checkpoint_reached.emit(world_pos)
 
 
@@ -472,3 +499,31 @@ func format_time(seconds: float) -> String:
 	var mins: int = int(seconds) / 60
 	var secs: int = int(seconds) % 60
 	return "%02d:%02d" % [mins, secs]
+
+
+func spawn_hit_splatter(world_pos: Vector2, hit_dir: float, heavy: bool = false) -> void:
+	var scene: Node = get_tree().current_scene
+	if scene == null:
+		return
+	var burst := CPUParticles2D.new()
+	burst.global_position = world_pos
+	burst.z_index = 8
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.amount = 16 if heavy else 10
+	burst.lifetime = 0.34 if heavy else 0.26
+	var dir_x: float = 1.0 if is_zero_approx(hit_dir) else signf(hit_dir)
+	burst.direction = Vector2(dir_x, -0.35).normalized()
+	burst.spread = 48.0 if heavy else 38.0
+	burst.gravity = Vector2(0.0, 440.0)
+	burst.initial_velocity_min = 75.0
+	burst.initial_velocity_max = 195.0 if heavy else 145.0
+	burst.scale_amount_min = 3.0 if heavy else 2.0
+	burst.scale_amount_max = 6.0 if heavy else 4.0
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([Color(0.54, 0.11, 0.14, 0.95), Color(0.06, 0.04, 0.05, 0.0)])
+	burst.color_ramp = grad
+	burst.finished.connect(burst.queue_free)
+	scene.add_child(burst)
+	burst.restart()
+	burst.emitting = true

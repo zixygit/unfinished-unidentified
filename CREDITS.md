@@ -1,6 +1,6 @@
-# Credits & Licenses — Wick & Iron
+# Credits & Licenses — Wicked Iron
 
-This project transforms the official **Godot Foundation Platformer 2D Demo** (`2d/platformer` from `godotengine/godot-demo-projects`) into a dark-gothic 2D survival platformer (`Wick & Iron`). Every codebase and asset pack license is documented below.
+This project transforms the official **Godot Foundation Platformer 2D Demo** (`2d/platformer` from `godotengine/godot-demo-projects`) into a dark-gothic 2D survival platformer (`Wicked Iron`). Every codebase and asset pack license is documented below.
 
 ---
 

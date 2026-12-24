@@ -11,7 +11,32 @@ var _hero_frames: SpriteFrames
 
 func _ready() -> void:
 	_apply_custom_font()
+	_apply_dark_dwellers_ui()
 	_index_audio_packs()
+
+
+func _apply_dark_dwellers_ui() -> void:
+	var pngs: Array[String] = _list_files_with_ext("res://assets/ui/dark_dwellers", [".png"])
+	if pngs.is_empty() or not ResourceLoader.exists(THEME_PATH):
+		return
+	var theme := load(THEME_PATH) as Theme
+	if theme == null:
+		return
+	var panel_path: String = _find_png_keyword(pngs, ["panel", "frame", "window", "box"])
+	if not panel_path.is_empty():
+		var tex := load(panel_path) as Texture2D
+		if tex != null:
+			var sb := StyleBoxTexture.new()
+			sb.texture = tex
+			sb.texture_margin_left = 8.0
+			sb.texture_margin_top = 8.0
+			sb.texture_margin_right = 8.0
+			sb.texture_margin_bottom = 8.0
+			sb.content_margin_left = 14.0
+			sb.content_margin_top = 12.0
+			sb.content_margin_right = 14.0
+			sb.content_margin_bottom = 12.0
+			theme.set_stylebox(&"panel", &"PanelContainer", sb)
 
 
 func get_audio_override(sfx_id: String) -> String:
@@ -211,6 +236,110 @@ func try_apply_npc_sprite(npc_variant: int, animated_sprite: AnimatedSprite2D) -
 	animated_sprite.position = Vector2(0.0, -float(h) * 1.2)
 	animated_sprite.play(&"idle")
 	return true
+
+
+func try_apply_enemy_sprite(biome_folder: String, keywords: Array, animated_sprite: AnimatedSprite2D, target_height_px: float = 54.0, default_anim: StringName = &"walk") -> bool:
+	if animated_sprite == null:
+		return false
+	var dir_path: String = "res://assets/enemies/" + biome_folder
+	var pngs: Array[String] = _list_files_with_ext(dir_path, [".png"])
+	if pngs.is_empty():
+		return false
+
+	var chosen_path: String = _find_png_keyword(pngs, keywords)
+	if chosen_path.is_empty():
+		return false
+	var tex := load(chosen_path) as Texture2D
+	if tex == null:
+		return false
+
+	var frames := _slice_horizontal_sheet(tex, default_anim, 8.0, true)
+	if frames == null:
+		return false
+	animated_sprite.sprite_frames = frames
+	var h: float = float(maxi(1, tex.get_height()))
+	var s: float = target_height_px / h
+	animated_sprite.scale = Vector2(s, s)
+	animated_sprite.position = Vector2(0.0, -target_height_px * 0.5)
+	animated_sprite.play(default_anim)
+	return true
+
+
+func try_apply_executioner_boss(animated_sprite: AnimatedSprite2D) -> bool:
+	if animated_sprite == null:
+		return false
+	var dir_path: String = "res://assets/enemies/executioner"
+	var pngs: Array[String] = _list_files_with_ext(dir_path, [".png"])
+	if pngs.is_empty():
+		return false
+
+	var idle_path: String = _find_png_keyword(pngs, ["idle", "summon", "attack"])
+	if idle_path.is_empty():
+		idle_path = pngs[0]
+
+	var clip_map: Dictionary = {
+		&"idle": ["idle"],
+		&"attack": ["attack", "skill"],
+		&"summon": ["summon", "idle"],
+		&"death": ["death", "idle"],
+	}
+	var frames := SpriteFrames.new()
+	if frames.has_animation(&"default"):
+		frames.remove_animation(&"default")
+
+	var first_h: int = 100
+	for anim_name: StringName in clip_map.keys():
+		var path: String = _find_png_keyword(pngs, clip_map[anim_name])
+		if path.is_empty():
+			path = idle_path
+		var tex := load(path) as Texture2D
+		if tex == null:
+			continue
+		first_h = maxi(16, tex.get_height())
+		var looping: bool = (anim_name == &"idle")
+		frames.add_animation(anim_name)
+		frames.set_animation_loop(anim_name, looping)
+		frames.set_animation_speed(anim_name, 9.0)
+		var fw: int = 100 if (tex.get_width() >= 100 and tex.get_width() % 100 == 0) else first_h
+		fw = maxi(1, fw)
+		var count: int = maxi(1, tex.get_width() / fw)
+		for i: int in range(count):
+			var atlas := AtlasTexture.new()
+			atlas.atlas = tex
+			atlas.region = Rect2(i * fw, 0, fw, tex.get_height())
+			frames.add_frame(anim_name, atlas)
+
+	animated_sprite.sprite_frames = frames
+	var s: float = 108.0 / float(first_h)
+	animated_sprite.scale = Vector2(s, s)
+	animated_sprite.position = Vector2(0.0, -54.0)
+	if frames.has_animation(&"idle"):
+		animated_sprite.play(&"idle")
+	return true
+
+
+func _slice_horizontal_sheet(tex: Texture2D, anim_name: StringName, fps: float, loop: bool) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	if frames.has_animation(&"default"):
+		frames.remove_animation(&"default")
+	frames.add_animation(anim_name)
+	frames.set_animation_loop(anim_name, loop)
+	frames.set_animation_speed(anim_name, fps)
+	var h: int = maxi(1, tex.get_height())
+	var w: int = maxi(1, tex.get_width())
+	var fw: int = h if (w >= h and w % h == 0) else w
+	if w > h and w % 48 == 0:
+		fw = 48
+	elif w > h and w % 32 == 0 and fw == w:
+		fw = 32
+	fw = maxi(1, fw)
+	var count: int = maxi(1, w / fw)
+	for i: int in range(count):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = tex
+		atlas.region = Rect2(i * fw, 0, fw, h)
+		frames.add_frame(anim_name, atlas)
+	return frames
 
 
 func get_pack_status() -> Dictionary:

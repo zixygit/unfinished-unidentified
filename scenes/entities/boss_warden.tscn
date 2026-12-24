@@ -1,26 +1,40 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/entities/boss_warden.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/boss/idle.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
-
-[sub_resource type="AtlasTexture" id="Atlas_boss"]
-atlas = ExtResource("2")
-region = Rect2(480, 96, 16, 16)
+[ext_resource type="PackedScene" path="res://scenes/3d/iron_executioner_animated.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/boss/cleave.png" id="5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_boss"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Atlas_boss")
+"texture": ExtResource("5")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
 }],
 "loop": true,
 "name": &"idle",
 "speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": false,
+"name": &"summon",
+"speed": 6.0
 }]
 
 [sub_resource type="RectangleShape2D" id="Rect_boss"]
-size = Vector2(78, 86)
+size = Vector2(72, 108)
 
 [sub_resource type="Gradient" id="Grad_boss"]
 colors = PackedColorArray(0.95, 0.25, 0.25, 1, 0.95, 0.65, 0.2, 0)
@@ -30,32 +44,32 @@ z_index = 3
 collision_layer = 2
 collision_mask = 24
 script = ExtResource("1")
+sprite_faces_left = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-texture_filter = 1
-modulate = Color(0.92, 0.78, 0.72, 1)
-position = Vector2(0, -46)
-scale = Vector2(5.8, 5.8)
+texture_filter = 2
+position = Vector2(0, -70)
+scale = Vector2(0.46, 0.46)
 sprite_frames = SubResource("SpriteFrames_boss")
 animation = &"idle"
 autoplay = "idle"
 
 [node name="DreadAura" type="PointLight2D" parent="."]
-position = Vector2(0, -48)
+position = Vector2(0, -64)
 color = Color(0.95, 0.24, 0.2, 1)
 energy = 1.4
 texture = ExtResource("3")
-texture_scale = 1.9
+texture_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -43)
+position = Vector2(0, -54)
 shape = SubResource("Rect_boss")
 
 [node name="Muzzle" type="Marker2D" parent="."]
-position = Vector2(0, -48)
+position = Vector2(0, -60)
 
 [node name="DeathParticles" type="CPUParticles2D" parent="."]
-position = Vector2(0, -44)
+position = Vector2(0, -56)
 emitting = false
 amount = 44
 lifetime = 0.75
@@ -68,3 +82,18 @@ initial_velocity_max = 260.0
 scale_amount_min = 6.0
 scale_amount_max = 12.0
 color_ramp = SubResource("Grad_boss")
+
+[node name="Model3DPreview" type="SubViewportContainer" parent="."]
+visible = false
+offset_left = -48.0
+offset_top = -160.0
+offset_right = 48.0
+offset_bottom = -32.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Model3DPreview"]
+size = Vector2i(96, 128)
+transparent_bg = true
+handle_input_locally = false
+
+[node name="IronExecutionerAnimated" parent="Model3DPreview/SubViewport" instance=ExtResource("4")]

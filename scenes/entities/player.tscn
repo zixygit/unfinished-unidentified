@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/entities/player.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/3d/aldric_animated.tscn" id="4"]
 
 [sub_resource type="AtlasTexture" id="Atlas_hero"]
 atlas = ExtResource("2")
@@ -252,3 +253,18 @@ initial_velocity_max = 150.0
 scale_amount_min = 5.0
 scale_amount_max = 10.0
 color_ramp = SubResource("Grad_death")
+
+[node name="Model3DPreview" type="SubViewportContainer" parent="."]
+visible = false
+offset_left = -48.0
+offset_top = -110.0
+offset_right = 48.0
+offset_bottom = 18.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Model3DPreview"]
+size = Vector2i(96, 128)
+transparent_bg = true
+handle_input_locally = false
+
+[node name="AldricAnimated" parent="Model3DPreview/SubViewport" instance=ExtResource("4")]

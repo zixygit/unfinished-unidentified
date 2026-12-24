@@ -1,12 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_base.gd" id="1"]
-[ext_resource type="TileSet" path="res://assets/art/tiles/gothic_tileset.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/colored_shroom.png" id="3"]
+[ext_resource type="TileSet" path="res://assets/generated/runtime/tiles/level3_tileset.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/generated/environments/level3_chapel_parallax.png" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/entities/flyer_enemy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/entities/fallen_angel.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/entities/shooter_enemy.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/entities/shield_knight.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/entities/burning_ghoul.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/entities/boss_warden.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/entities/moving_platform.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/entities/spring_pad.tscn" id="10"]
@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" path="res://scenes/entities/crumbling_ledge.tscn" id="26"]
 [ext_resource type="PackedScene" path="res://scenes/effects/gothic_atmosphere.tscn" id="27"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="28"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="29"]
 
 [sub_resource type="Gradient" id="Grad_embers"]
 colors = PackedColorArray(0.92, 0.32, 0.24, 0.4, 0.25, 0.12, 0.12, 0)
@@ -47,16 +48,18 @@ color = Color(0.09, 0.07, 0.07, 1)
 
 [node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_scale = Vector2(0.22, 0.14)
-motion_mirroring = Vector2(1024, 0)
+motion_mirroring = Vector2(1344, 0)
 
 [node name="SpriteA" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
-modulate = Color(0.14, 0.1, 0.1, 1)
-position = Vector2(512, 220)
+texture_filter = 2
+modulate = Color(0.56, 0.46, 0.44, 1)
+position = Vector2(672, 240)
 texture = ExtResource("3")
 
 [node name="SpriteB" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
-modulate = Color(0.14, 0.1, 0.1, 1)
-position = Vector2(1536, 220)
+texture_filter = 2
+modulate = Color(0.56, 0.46, 0.44, 1)
+position = Vector2(2016, 240)
 texture = ExtResource("3")
 
 [node name="ChapelEmbers" type="CPUParticles2D" parent="."]
@@ -75,9 +78,68 @@ scale_amount_max = 4.0
 color_ramp = SubResource("Grad_embers")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 2
+modulate = Color(0.95, 0.86, 0.86, 1)
 scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("AAD///z/AAAGAAoAAAAuAPz/AAAGAAoAAAD///3/AAAGAAoAAAAuAP3/AAAGAAoAAAD///7/AAAGAAoAAAAuAP7/AAAGAAoAAAD/////AAAGAAoAAAAuAP//AAAGAAoAAAD//wAAAAAGAAoAAAAuAAAAAAAGAAoAAAD//wEAAAAGAAoAAAAuAAEAAAAGAAoAAAD//wIAAAAGAAoAAAAuAAIAAAAGAAoAAAD//wMAAAAGAAoAAAAuAAMAAAAGAAoAAAD//wQAAAAGAAoAAAAuAAQAAAAGAAoAAAD//wUAAAAGAAoAAAAuAAUAAAAGAAoAAAD//wYAAAAGAAoAAAAuAAYAAAAGAAoAAAD//wcAAAAGAAoAAAAuAAcAAAAGAAoAAAD//wgAAAAGAAoAAAAuAAgAAAAGAAoAAAD//wkAAAAGAAoAAAAuAAkAAAAGAAoAAAD//woAAAAGAAoAAAAuAAoAAAAGAAoAAAD//wsAAAAGAAoAAAAuAAsAAAAGAAoAAAADAP//AAAGAAoAAAAEAP//AAAGAAoAAAAIAP//AAAGAAoAAAAJAP//AAAGAAoAAAANAP//AAAGAAoAAAAOAP//AAAGAAoAAAASAP//AAAGAAoAAAATAP//AAAGAAoAAAAXAP//AAAGAAoAAAAYAP//AAAGAAoAAAAcAP//AAAGAAoAAAAdAP//AAAGAAoAAAAhAP//AAAGAAoAAAAiAP//AAAGAAoAAAAmAP//AAAGAAoAAAAnAP//AAAGAAoAAAArAP//AAAGAAoAAAAsAP//AAAGAAoAAAAcAPz/AAAGAAoAAAAcAP3/AAAGAAoAAAAcAP7/AAAGAAoAAAAcAP//AAAGAAoAAAAcAAAAAAAGAAoAAAAcAAEAAAAGAAoAAAAcAAIAAAAGAAoAAAAcAAMAAAAGAAoAAAAAAAYAAAAFAAsAAAAAAAcAAAAGAAoAAAAAAAgAAAAGAAoAAAAAAAkAAAAGAAoAAAAAAAoAAAAGAAoAAAAAAAsAAAAGAAoAAAABAAYAAAAFAAsAAAABAAcAAAAGAAoAAAABAAgAAAAGAAoAAAABAAkAAAAGAAoAAAABAAoAAAAGAAoAAAABAAsAAAAGAAoAAAACAAYAAAAFAAsAAAACAAcAAAAGAAoAAAACAAgAAAAGAAoAAAACAAkAAAAGAAoAAAACAAoAAAAGAAoAAAACAAsAAAAGAAoAAAADAAYAAAAFAAsAAAADAAcAAAAGAAoAAAADAAgAAAAGAAoAAAADAAkAAAAGAAoAAAADAAoAAAAGAAoAAAADAAsAAAAGAAoAAAAEAAYAAAAFAAsAAAAEAAcAAAAGAAoAAAAEAAgAAAAGAAoAAAAEAAkAAAAGAAoAAAAEAAoAAAAGAAoAAAAEAAsAAAAGAAoAAAAFAAYAAAAFAAsAAAAFAAcAAAAGAAoAAAAFAAgAAAAGAAoAAAAFAAkAAAAGAAoAAAAFAAoAAAAGAAoAAAAFAAsAAAAGAAoAAAAGAAYAAAAFAAsAAAAGAAcAAAAGAAoAAAAGAAgAAAAGAAoAAAAGAAkAAAAGAAoAAAAGAAoAAAAGAAoAAAAGAAsAAAAGAAoAAAAHAAcAAAAFAAsAAAAHAAgAAAAGAAoAAAAHAAkAAAAGAAoAAAAHAAoAAAAGAAoAAAAHAAsAAAAGAAoAAAAIAAcAAAAFAAsAAAAIAAgAAAAGAAoAAAAIAAkAAAAGAAoAAAAIAAoAAAAGAAoAAAAIAAsAAAAGAAoAAAAJAAUAAAAFAAwAAAAKAAUAAAAFAAsAAAALAAUAAAAFAAsAAAAMAAUAAAAFAAsAAAANAAUAAAAFAAsAAAAOAAUAAAAFAAoAAAAJAAYAAAAGAAoAAAAJAAcAAAAGAAoAAAAJAAgAAAAGAAoAAAAJAAkAAAAGAAoAAAAJAAoAAAAGAAoAAAAJAAsAAAAGAAoAAAAKAAYAAAAGAAoAAAAKAAcAAAAGAAoAAAAKAAgAAAAGAAoAAAAKAAkAAAAGAAoAAAAKAAoAAAAGAAoAAAAKAAsAAAAGAAoAAAALAAYAAAAGAAoAAAALAAcAAAAGAAoAAAALAAgAAAAGAAoAAAALAAkAAAAGAAoAAAALAAoAAAAGAAoAAAALAAsAAAAGAAoAAAAMAAYAAAAGAAoAAAAMAAcAAAAGAAoAAAAMAAgAAAAGAAoAAAAMAAkAAAAGAAoAAAAMAAoAAAAGAAoAAAAMAAsAAAAGAAoAAAANAAYAAAAGAAoAAAANAAcAAAAGAAoAAAANAAgAAAAGAAoAAAANAAkAAAAGAAoAAAANAAoAAAAGAAoAAAANAAsAAAAGAAoAAAAOAAYAAAAGAAoAAAAOAAcAAAAGAAoAAAAOAAgAAAAGAAoAAAAOAAkAAAAGAAoAAAAOAAoAAAAGAAoAAAAOAAsAAAAGAAoAAAAWAAYAAAAFAAwAAAAXAAYAAAAFAAsAAAAYAAYAAAAFAAsAAAAZAAYAAAAFAAsAAAAaAAYAAAAFAAsAAAAbAAYAAAAFAAsAAAAWAAcAAAAGAAoAAAAWAAgAAAAGAAoAAAAWAAkAAAAGAAoAAAAWAAoAAAAGAAoAAAAWAAsAAAAGAAoAAAAXAAcAAAAGAAoAAAAXAAgAAAAGAAoAAAAXAAkAAAAGAAoAAAAXAAoAAAAGAAoAAAAXAAsAAAAGAAoAAAAYAAcAAAAGAAoAAAAYAAgAAAAGAAoAAAAYAAkAAAAGAAoAAAAYAAoAAAAGAAoAAAAYAAsAAAAGAAoAAAAZAAcAAAAGAAoAAAAZAAgAAAAGAAoAAAAZAAkAAAAGAAoAAAAZAAoAAAAGAAoAAAAZAAsAAAAGAAoAAAAaAAcAAAAGAAoAAAAaAAgAAAAGAAoAAAAaAAkAAAAGAAoAAAAaAAoAAAAGAAoAAAAaAAsAAAAGAAoAAAAbAAcAAAAGAAoAAAAbAAgAAAAGAAoAAAAbAAkAAAAGAAoAAAAbAAoAAAAGAAoAAAAbAAsAAAAGAAoAAAAcAAYAAAACAAUAAAAcAAcAAAADAAQAAAAcAAgAAAADAAQAAAAcAAkAAAADAAQAAAAcAAoAAAADAAQAAAAcAAsAAAADAAQAAAAdAAYAAAACAAUAAAAdAAcAAAADAAQAAAAdAAgAAAADAAQAAAAdAAkAAAADAAQAAAAdAAoAAAADAAQAAAAdAAsAAAADAAQAAAAeAAYAAAACAAUAAAAeAAcAAAADAAQAAAAeAAgAAAADAAQAAAAeAAkAAAADAAQAAAAeAAoAAAADAAQAAAAeAAsAAAADAAQAAAAfAAYAAAACAAUAAAAfAAcAAAADAAQAAAAfAAgAAAADAAQAAAAfAAkAAAADAAQAAAAfAAoAAAADAAQAAAAfAAsAAAADAAQAAAAgAAYAAAACAAUAAAAgAAcAAAADAAQAAAAgAAgAAAADAAQAAAAgAAkAAAADAAQAAAAgAAoAAAADAAQAAAAgAAsAAAADAAQAAAAhAAYAAAACAAUAAAAhAAcAAAADAAQAAAAhAAgAAAADAAQAAAAhAAkAAAADAAQAAAAhAAoAAAADAAQAAAAhAAsAAAADAAQAAAAiAAYAAAACAAUAAAAiAAcAAAADAAQAAAAiAAgAAAADAAQAAAAiAAkAAAADAAQAAAAiAAoAAAADAAQAAAAiAAsAAAADAAQAAAAjAAYAAAACAAUAAAAjAAcAAAADAAQAAAAjAAgAAAADAAQAAAAjAAkAAAADAAQAAAAjAAoAAAADAAQAAAAjAAsAAAADAAQAAAAkAAYAAAACAAUAAAAkAAcAAAADAAQAAAAkAAgAAAADAAQAAAAkAAkAAAADAAQAAAAkAAoAAAADAAQAAAAkAAsAAAADAAQAAAAlAAYAAAACAAUAAAAlAAcAAAADAAQAAAAlAAgAAAADAAQAAAAlAAkAAAADAAQAAAAlAAoAAAADAAQAAAAlAAsAAAADAAQAAAAmAAYAAAACAAUAAAAmAAcAAAADAAQAAAAmAAgAAAADAAQAAAAmAAkAAAADAAQAAAAmAAoAAAADAAQAAAAmAAsAAAADAAQAAAAnAAYAAAACAAUAAAAnAAcAAAADAAQAAAAnAAgAAAADAAQAAAAnAAkAAAADAAQAAAAnAAoAAAADAAQAAAAnAAsAAAADAAQAAAAoAAYAAAACAAUAAAAoAAcAAAADAAQAAAAoAAgAAAADAAQAAAAoAAkAAAADAAQAAAAoAAoAAAADAAQAAAAoAAsAAAADAAQAAAApAAYAAAACAAUAAAApAAcAAAADAAQAAAApAAgAAAADAAQAAAApAAkAAAADAAQAAAApAAoAAAADAAQAAAApAAsAAAADAAQAAAAqAAYAAAACAAUAAAAqAAcAAAADAAQAAAAqAAgAAAADAAQAAAAqAAkAAAADAAQAAAAqAAoAAAADAAQAAAAqAAsAAAADAAQAAAArAAYAAAACAAUAAAArAAcAAAADAAQAAAArAAgAAAADAAQAAAArAAkAAAADAAQAAAArAAoAAAADAAQAAAArAAsAAAADAAQAAAAsAAYAAAACAAUAAAAsAAcAAAADAAQAAAAsAAgAAAADAAQAAAAsAAkAAAADAAQAAAAsAAoAAAADAAQAAAAsAAsAAAADAAQAAAAtAAYAAAACAAUAAAAtAAcAAAADAAQAAAAtAAgAAAADAAQAAAAtAAkAAAADAAQAAAAtAAoAAAADAAQAAAAtAAsAAAADAAQAAAAgAAQAAAAGAAEAAAAhAAQAAAAGAAAAAAAiAAQAAAAFAA8AAAAnAAQAAAAGAAEAAAAoAAQAAAAGAAAAAAApAAQAAAAFAA8AAAA=")
 tile_set = ExtResource("2")
+
+[node name="AtmosphereDecor" type="Node2D" parent="."]
+z_index = -1
+
+[node name="ChapelArch1" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.75, 0.62, 0.58, 0.88)
+position = Vector2(240, 352)
+scale = Vector2(4, 4)
+texture = ExtResource("29")
+region_enabled = true
+region_rect = Rect2(0, 160, 16, 16)
+
+[node name="Banner1" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.86, 0.34, 0.3, 0.9)
+position = Vector2(608, 288)
+scale = Vector2(4, 4)
+texture = ExtResource("29")
+region_enabled = true
+region_rect = Rect2(256, 176, 16, 16)
+
+[node name="SkullPile1" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.78, 0.7, 0.64, 0.88)
+position = Vector2(1440, 356)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("29")
+region_enabled = true
+region_rect = Rect2(544, 192, 16, 16)
+
+[node name="ChapelArch2" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.75, 0.62, 0.58, 0.88)
+position = Vector2(2048, 352)
+scale = Vector2(4, 4)
+texture = ExtResource("29")
+region_enabled = true
+region_rect = Rect2(0, 160, 16, 16)
+
+[node name="Banner2" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.86, 0.34, 0.3, 0.9)
+position = Vector2(2336, 352)
+scale = Vector2(4, 4)
+texture = ExtResource("29")
+region_enabled = true
+region_rect = Rect2(256, 176, 16, 16)
+
+[node name="ChapelArch3" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.75, 0.62, 0.58, 0.88)
+position = Vector2(2688, 352)
+scale = Vector2(4, 4)
+texture = ExtResource("29")
+region_enabled = true
+region_rect = Rect2(0, 160, 16, 16)
 
 [node name="Player" parent="." instance=ExtResource("4")]
 position = Vector2(128, 384)
@@ -86,13 +148,18 @@ position = Vector2(128, 384)
 
 [node name="Tablet1" parent="Inscriptions" instance=ExtResource("21")]
 position = Vector2(192, 384)
-inscription_title = "NAVE OF THE FORSAKEN"
-inscription_text = "Light the chapel braziers as you advance; when the Warden wakes, the iron gate seals behind you."
+inscription_title = "NAVE OF ST. CINDER"
+inscription_text = "Soren died to ash on his own dais years ago, yet his curse fused a weeping mask onto the knight who came to slay him."
 
 [node name="Tablet2" parent="Inscriptions" instance=ExtResource("21")]
-position = Vector2(1472, 384)
-inscription_title = "BEFORE THE PENITENT'S THRONE"
-inscription_text = "Tend your wick at the Blood Altar if desperate. Only the Warden's fall opens the Sanctuary Gate."
+position = Vector2(800, 320)
+inscription_title = "CONFESSIONAL OF ASH"
+inscription_text = "The faithful lit themselves in tallow rather than face the dark; now they burst in cinders upon falling. Step wide when their skulls flare."
+
+[node name="Tablet3" parent="Inscriptions" instance=ExtResource("21")]
+position = Vector2(1504, 384)
+inscription_title = "OATH OF THE IRON EXECUTIONER"
+inscription_text = "Beyond this arch stands Marshal Halvar, chained to the altar in broken bone and blood. Free him—or join his vigil."
 
 [node name="Braziers" type="Node2D" parent="."]
 
@@ -136,19 +203,24 @@ weapon_drop = ExtResource("12")
 
 [node name="Enemies" type="Node2D" parent="."]
 
-[node name="Flyer1" parent="Enemies" instance=ExtResource("5")]
-position = Vector2(768, 190)
-patrol_width = 100.0
-
-[node name="Shooter1" parent="Enemies" instance=ExtResource("6")]
-position = Vector2(864, 320)
-
-[node name="ShieldKnight1" parent="Enemies" instance=ExtResource("7")]
+[node name="BurningGhoul1" parent="Enemies" instance=ExtResource("7")]
 position = Vector2(672, 320)
 
-[node name="Flyer2" parent="Enemies" instance=ExtResource("5")]
-position = Vector2(1248, 200)
+[node name="FallenAngel1" parent="Enemies" instance=ExtResource("5")]
+position = Vector2(768, 185)
+patrol_width = 100.0
+
+[node name="SkeletonWizard1" parent="Enemies" instance=ExtResource("6")]
+position = Vector2(864, 320)
+wizard_mode = true
+biome_folder = "church"
+
+[node name="FallenAngel2" parent="Enemies" instance=ExtResource("5")]
+position = Vector2(1248, 195)
 patrol_width = 90.0
+
+[node name="BurningGhoul2" parent="Enemies" instance=ExtResource("7")]
+position = Vector2(1424, 384)
 
 [node name="Pickups" type="Node2D" parent="."]
 
@@ -197,6 +269,8 @@ position = Vector2(1568, 384)
 
 [node name="BossWarden" parent="." instance=ExtResource("8")]
 position = Vector2(2464, 384)
+boss_name = "The Iron Executioner"
+max_health = 28
 arena_left_x = 1868.0
 arena_right_x = 2780.0
 

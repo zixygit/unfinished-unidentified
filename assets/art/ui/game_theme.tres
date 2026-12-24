@@ -1,6 +1,6 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://bki0kn1hp2f1k"]
 
-[ext_resource type="FontFile" path="res://assets/art/ui/kenney_mini_square.ttf" id="1"]
+[ext_resource type="FontFile" uid="uid://dney8flcbmmon" path="res://assets/art/ui/kenney_mini_square.ttf" id="1"]
 
 [sub_resource type="StyleBoxFlat" id="Btn_disabled"]
 content_margin_left = 12.0

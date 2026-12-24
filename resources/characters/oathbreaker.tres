@@ -109,8 +109,8 @@ animations = [{
 [resource]
 script = ExtResource("1")
 character_id = "oathbreaker"
-display_name = "Oathbreaker"
-description = "Iron-clad knight (4 Body) bearing heavy steel and higher leap."
+display_name = "Varek, Oathbreaker"
+description = "Disgraced temple sentinel (4 Body) bearing heavy steel and heavy guilt."
 max_health = 4
 walk_speed = 264.0
 jump_velocity = -790.0

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/swamp_ghost.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/enemies/mire_ghost.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ghost"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="Circle_ghost"]
+radius = 20.0
+
+[sub_resource type="Gradient" id="Grad_ghost"]
+colors = PackedColorArray(0.62, 0.88, 0.96, 0.9, 0.2, 0.3, 0.36, 0)
+
+[node name="SwampGhost" type="CharacterBody2D" groups=["enemies"]]
+z_index = 3
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+modulate = Color(1, 1, 1, 0.9)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_ghost")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="EyeGlow" type="PointLight2D" parent="."]
+color = Color(0.54, 0.86, 0.96, 1)
+energy = 0.7
+texture = ExtResource("3")
+texture_scale = 0.52
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_ghost")
+
+[node name="DeathParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 20
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.9
+spread = 180.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 45.0
+initial_velocity_max = 135.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color_ramp = SubResource("Grad_ghost")

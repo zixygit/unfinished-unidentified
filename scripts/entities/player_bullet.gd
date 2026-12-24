@@ -55,6 +55,7 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_damage(_damage, signf(_velocity.x))
 		if body.is_in_group(&"enemies"):
 			GameManager.spawn_floating_text(body.global_position + Vector2(0.0, -44.0), "-%d" % _damage, Color(1.0, 0.74, 0.36, 1.0))
+			GameManager.spawn_hit_splatter(global_position, signf(_velocity.x), _damage >= 2)
 	elif body.has_method(&"destroy"):
 		body.destroy()
 	_destroy()

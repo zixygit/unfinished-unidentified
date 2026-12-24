@@ -1,18 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/entities/crawler_enemy.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/generated/runtime/enemies/hollow_footman.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="3"]
-
-[sub_resource type="AtlasTexture" id="Atlas_skel"]
-atlas = ExtResource("2")
-region = Rect2(464, 96, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ghoul"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Atlas_skel")
+"texture": ExtResource("2")
 }],
 "loop": true,
 "name": &"walk",
@@ -32,10 +28,10 @@ collision_mask = 24
 script = ExtResource("1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-texture_filter = 1
-modulate = Color(0.86, 0.78, 0.68, 1)
-position = Vector2(0, -28)
-scale = Vector2(3.5, 3.5)
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+position = Vector2(0, -51.2)
+scale = Vector2(0.42, 0.42)
 sprite_frames = SubResource("SpriteFrames_ghoul")
 animation = &"walk"
 autoplay = "walk"

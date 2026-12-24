@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/iron_executioner_rigged.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/3d/animated_model.gd" id="2_script"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.06, 0.03, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.2, 0.15, 1)
+ambient_light_energy = 0.5
+
+[node name="IronExecutionerAnimated" type="Node3D" script=ExtResource("2_script")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 3, 2)
+light_color = Color(1.0, 0.4, 0.3, 1)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.97, -0.25, 0, 0.25, 0.97, 0, 2.0, 4.5)
+fov = 40.0

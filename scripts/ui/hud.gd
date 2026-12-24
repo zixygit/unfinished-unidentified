@@ -3,8 +3,11 @@ extends CanvasLayer
 ## Minimal gothic HUD tracking Body, Mind/Torchlight, Dread Affliction, Flintlock Ammo,
 ## Relics, active Weapon, Chapter Title Banner, Interact Prompts, Stone Inscriptions, and Boss Health.
 
+@onready var portrait_frame := $MarginContainer/TopBar/PortraitFrame as PanelContainer
+@onready var portrait_rect := $MarginContainer/TopBar/PortraitFrame/PortraitRect as TextureRect
 @onready var hearts_container := $MarginContainer/TopBar/LeftColumn/TopStats/HeartsBox as HBoxContainer
 @onready var ammo_label := $MarginContainer/TopBar/LeftColumn/TopStats/AmmoLabel as Label
+@onready var flask_label := $MarginContainer/TopBar/RightBox/FlaskLabel as Label
 @onready var weapon_label := $MarginContainer/TopBar/LeftColumn/TopStats/WeaponLabel as Label
 @onready var torch_bar := $MarginContainer/TopBar/LeftColumn/TorchRow/TorchBar as ProgressBar
 @onready var torch_value_label := $MarginContainer/TopBar/LeftColumn/TorchRow/TorchValueLabel as Label
@@ -44,8 +47,10 @@ func _ready() -> void:
 	GameManager.torch_changed.connect(_on_torch_changed)
 	GameManager.affliction_changed.connect(_on_affliction_changed)
 	GameManager.ammo_changed.connect(_on_ammo_changed)
+	GameManager.flasks_changed.connect(_on_flasks_changed)
 	GameManager.relics_changed.connect(_on_relics_changed)
 	GameManager.level_changed.connect(_on_level_changed)
+	GameManager.character_changed.connect(_on_character_changed)
 	GameManager.checkpoint_reached.connect(_on_checkpoint_reached)
 	GameManager.weapon_changed.connect(_on_weapon_changed)
 	GameManager.inscription_shown.connect(_on_inscription_shown)
@@ -61,8 +66,10 @@ func _ready() -> void:
 	_on_torch_changed(GameManager.torchlight, GameManager.max_torchlight)
 	_on_affliction_changed(GameManager.is_afflicted)
 	_on_ammo_changed(GameManager.ammo, GameManager.max_ammo)
+	_on_flasks_changed(GameManager.flasks, GameManager.max_flasks)
 	_on_relics_changed(GameManager.total_relics)
 	_on_weapon_changed(GameManager.get_current_weapon())
+	_update_portrait()
 	_show_chapter_banner(info["index"], info["name"], info.get("subtitle", ""))
 
 
@@ -71,6 +78,9 @@ func _process(delta: float) -> void:
 	if dread_label.visible:
 		_dread_pulse_time += delta
 		dread_label.modulate.a = 0.68 + sin(_dread_pulse_time * 7.0) * 0.32
+		portrait_frame.self_modulate = Color(1.15, 0.72 + sin(_dread_pulse_time * 6.0) * 0.14, 0.72, 1.0)
+	else:
+		portrait_frame.self_modulate = Color.WHITE
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -124,6 +134,7 @@ func _on_health_changed(current: int, max_hp: int) -> void:
 		var atlas := heart.texture as AtlasTexture
 		if atlas != null:
 			atlas.region = Rect2(640, 160, 16, 16) if i < current else Rect2(672, 160, 16, 16)
+	_update_portrait()
 
 
 func _on_torch_changed(current: float, max_val: float) -> void:
@@ -147,11 +158,37 @@ func _on_affliction_changed(afflicted: bool) -> void:
 	if afflicted:
 		_dread_pulse_time = 0.0
 		dread_label.text = _dread_states[posmod(GameManager.health + GameManager.current_level_index, _dread_states.size())]
+	_update_portrait()
+
+
+func _on_character_changed(_character: CharacterData) -> void:
+	_update_portrait()
+
+
+func _update_portrait() -> void:
+	var c: CharacterData = GameManager.current_character
+	if c == null or c.portrait_texture == null:
+		portrait_frame.hide()
+		return
+	portrait_frame.show()
+	var tex: Texture2D = c.portrait_texture
+	if (GameManager.is_afflicted or GameManager.torchlight <= 26.0) and c.portrait_low_mind_texture != null:
+		tex = c.portrait_low_mind_texture
+	elif (GameManager.health < GameManager.max_health or GameManager.health <= 1) and c.portrait_wounded_texture != null:
+		tex = c.portrait_wounded_texture
+	portrait_rect.texture = tex
+	portrait_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if tex.get_height() >= 128 else CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait_rect.modulate = Color.WHITE if tex.get_height() >= 128 else Color(0.92, 0.85, 0.74, 1.0)
 
 
 func _on_ammo_changed(current: int, max_val: int) -> void:
 	ammo_label.text = "SHOT: %d/%d" % [current, max_val]
 	ammo_label.modulate = Color(0.92, 0.32, 0.28, 1.0) if current <= 0 else Color(0.9, 0.84, 0.72, 1.0)
+
+
+func _on_flasks_changed(current: int, max_val: int) -> void:
+	flask_label.text = "FLASK: %d/%d" % [current, max_val]
+	flask_label.modulate = Color(0.62, 0.55, 0.5, 1.0) if current <= 0 else Color(1.0, 1.0, 1.0, 1.0)
 
 
 func _on_weapon_changed(weapon: WeaponData) -> void:

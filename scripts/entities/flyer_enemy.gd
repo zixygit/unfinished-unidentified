@@ -12,6 +12,7 @@ var _health: int = 2
 var _origin: Vector2 = Vector2.ZERO
 var _time: float = 0.0
 var _dead: bool = false
+var _base_scale_y: float = 0.32
 
 @onready var animated_sprite := $AnimatedSprite2D as AnimatedSprite2D
 @onready var eye_glow := $EyeGlow as PointLight2D
@@ -21,6 +22,7 @@ var _dead: bool = false
 func _ready() -> void:
 	_origin = global_position
 	_health = max_health
+	_base_scale_y = animated_sprite.scale.y
 	add_to_group(&"enemies")
 	animated_sprite.play(&"fly")
 
@@ -39,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		velocity = (desired - global_position) * 4.0
 
 	move_and_slide()
-	animated_sprite.scale.y = 3.4 + sin(_time * 16.0) * 0.25
+	animated_sprite.scale.y = _base_scale_y + sin(_time * 16.0) * (_base_scale_y * 0.075)
 	if not is_zero_approx(velocity.x):
 		animated_sprite.flip_h = velocity.x < 0.0
 
@@ -59,7 +61,7 @@ func take_damage(amount: int = 1, knockback_dir: float = 0.0, _is_melee: bool = 
 	velocity.x = knockback_dir * 180.0
 	animated_sprite.modulate = Color(2.2, 0.45, 0.4, 1.0)
 	var tween := create_tween()
-	tween.tween_property(animated_sprite, ^"modulate", Color(0.84, 0.72, 0.64, 1.0), 0.16)
+	tween.tween_property(animated_sprite, ^"modulate", Color(1.0, 1.0, 1.0, 1.0), 0.16)
 	if _health <= 0:
 		destroy()
 

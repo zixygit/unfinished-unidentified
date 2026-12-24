@@ -90,15 +90,18 @@ func take_damage(amount: int = 1, knockback_dir: float = 0.0, is_melee: bool = f
 	if _dead:
 		return
 	if is_melee and _guard_broken_timer <= 0.0 and signf(knockback_dir) == -_direction:
-		AudioManager.play_sfx("shrine_light", 1.6)
-		velocity.x = knockback_dir * 75.0
-		return
+		if amount >= 3:
+			shatter_guard()
+		else:
+			AudioManager.play_sfx("shrine_light", 1.6)
+			velocity.x = knockback_dir * 75.0
+			return
 
 	_health -= amount
 	AudioManager.play_sfx("enemy_hit", 0.82)
 	animated_sprite.modulate = Color(2.2, 0.45, 0.4, 1.0)
 	var tween := create_tween()
-	tween.tween_property(animated_sprite, ^"modulate", Color(0.86, 0.8, 0.72, 1.0), 0.16)
+	tween.tween_property(animated_sprite, ^"modulate", Color(1.0, 1.0, 1.0, 1.0), 0.16)
 	if not is_zero_approx(knockback_dir):
 		velocity.x = knockback_dir * 130.0
 	if _health <= 0:

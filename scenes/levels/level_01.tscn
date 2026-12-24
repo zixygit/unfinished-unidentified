@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_base.gd" id="1"]
-[ext_resource type="TileSet" path="res://assets/art/tiles/gothic_tileset.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/colored_land.png" id="3"]
+[ext_resource type="TileSet" path="res://assets/generated/runtime/tiles/level1_tileset.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/generated/environments/level1_graveyard_parallax.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/resources/torch_light_texture.tres" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/entities/crawler_enemy.tscn" id="6"]
@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://scenes/effects/gothic_atmosphere.tscn" id="21"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="22"]
 [ext_resource type="PackedScene" path="res://scenes/entities/npc_lore.tscn" id="23"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dungeon_1bit_colored.png" id="24"]
 
 [sub_resource type="Gradient" id="Grad_ash"]
 colors = PackedColorArray(0.75, 0.68, 0.58, 0.45, 0.4, 0.35, 0.3, 0)
@@ -42,16 +43,18 @@ color = Color(0.22, 0.19, 0.17, 1)
 
 [node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_scale = Vector2(0.22, 0.14)
-motion_mirroring = Vector2(1024, 0)
+motion_mirroring = Vector2(1344, 0)
 
 [node name="SpriteA" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
-modulate = Color(0.24, 0.22, 0.22, 1)
-position = Vector2(512, 220)
+texture_filter = 2
+modulate = Color(0.62, 0.56, 0.5, 1)
+position = Vector2(672, 240)
 texture = ExtResource("3")
 
 [node name="SpriteB" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
-modulate = Color(0.24, 0.22, 0.22, 1)
-position = Vector2(1536, 220)
+texture_filter = 2
+modulate = Color(0.62, 0.56, 0.5, 1)
+position = Vector2(2016, 240)
 texture = ExtResource("3")
 
 [node name="MoonlightShafts" type="Node2D" parent="."]
@@ -88,9 +91,68 @@ scale_amount_max = 4.0
 color_ramp = SubResource("Grad_ash")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 2
+modulate = Color(0.95, 0.92, 0.88, 1)
 scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("AAD///z/AAADAAQAAAAwAPz/AAADAAQAAAD///3/AAADAAQAAAAwAP3/AAADAAQAAAD///7/AAADAAQAAAAwAP7/AAADAAQAAAD/////AAADAAQAAAAwAP//AAADAAQAAAD//wAAAAADAAQAAAAwAAAAAAADAAQAAAD//wEAAAADAAQAAAAwAAEAAAADAAQAAAD//wIAAAADAAQAAAAwAAIAAAADAAQAAAD//wMAAAADAAQAAAAwAAMAAAADAAQAAAD//wQAAAADAAQAAAAwAAQAAAADAAQAAAD//wUAAAADAAQAAAAwAAUAAAADAAQAAAD//wYAAAADAAQAAAAwAAYAAAADAAQAAAD//wcAAAADAAQAAAAwAAcAAAADAAQAAAD//wgAAAADAAQAAAAwAAgAAAADAAQAAAD//wkAAAADAAQAAAAwAAkAAAADAAQAAAD//woAAAADAAQAAAAwAAoAAAADAAQAAAD//wsAAAADAAQAAAAwAAsAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAASAAAAAAADAAQAAAATAAAAAAADAAQAAAAUAAAAAAADAAQAAAAVAAAAAAADAAQAAAAjAAEAAAADAAQAAAAkAAEAAAADAAQAAAAlAAEAAAADAAQAAAAAAAYAAAACAAUAAAAAAAcAAAADAAQAAAAAAAgAAAADAAQAAAAAAAkAAAADAAQAAAAAAAoAAAADAAQAAAAAAAsAAAADAAQAAAABAAYAAAACAAUAAAABAAcAAAADAAQAAAABAAgAAAADAAQAAAABAAkAAAADAAQAAAABAAoAAAADAAQAAAABAAsAAAADAAQAAAACAAYAAAACAAUAAAACAAcAAAADAAQAAAACAAgAAAADAAQAAAACAAkAAAADAAQAAAACAAoAAAADAAQAAAACAAsAAAADAAQAAAADAAYAAAACAAUAAAADAAcAAAADAAQAAAADAAgAAAADAAQAAAADAAkAAAADAAQAAAADAAoAAAADAAQAAAADAAsAAAADAAQAAAAEAAYAAAACAAUAAAAEAAcAAAADAAQAAAAEAAgAAAADAAQAAAAEAAkAAAADAAQAAAAEAAoAAAADAAQAAAAEAAsAAAADAAQAAAAFAAYAAAACAAUAAAAFAAcAAAADAAQAAAAFAAgAAAADAAQAAAAFAAkAAAADAAQAAAAFAAoAAAADAAQAAAAFAAsAAAADAAQAAAAGAAYAAAACAAUAAAAGAAcAAAADAAQAAAAGAAgAAAADAAQAAAAGAAkAAAADAAQAAAAGAAoAAAADAAQAAAAGAAsAAAADAAQAAAAHAAYAAAACAAUAAAAHAAcAAAADAAQAAAAHAAgAAAADAAQAAAAHAAkAAAADAAQAAAAHAAoAAAADAAQAAAAHAAsAAAADAAQAAAAIAAUAAAACAAcAAAAIAAYAAAADAAQAAAAIAAcAAAADAAQAAAAIAAgAAAADAAQAAAAIAAkAAAADAAQAAAAIAAoAAAADAAQAAAAIAAsAAAADAAQAAAAJAAUAAAACAAUAAAAJAAYAAAADAAQAAAAJAAcAAAADAAQAAAAJAAgAAAADAAQAAAAJAAkAAAADAAQAAAAJAAoAAAADAAQAAAAJAAsAAAADAAQAAAAKAAUAAAACAAUAAAAKAAYAAAADAAQAAAAKAAcAAAADAAQAAAAKAAgAAAADAAQAAAAKAAkAAAADAAQAAAAKAAoAAAADAAQAAAAKAAsAAAADAAQAAAALAAUAAAACAAUAAAALAAYAAAADAAQAAAALAAcAAAADAAQAAAALAAgAAAADAAQAAAALAAkAAAADAAQAAAALAAoAAAADAAQAAAALAAsAAAADAAQAAAAMAAUAAAACAAgAAAAMAAYAAAADAAQAAAAMAAcAAAADAAQAAAAMAAgAAAADAAQAAAAMAAkAAAADAAQAAAAMAAoAAAADAAQAAAAMAAsAAAADAAQAAAANAAYAAAACAAUAAAAOAAYAAAACAAUAAAAPAAYAAAACAAQAAAANAAcAAAADAAQAAAANAAgAAAADAAQAAAANAAkAAAADAAQAAAANAAoAAAADAAQAAAANAAsAAAADAAQAAAAOAAcAAAADAAQAAAAOAAgAAAADAAQAAAAOAAkAAAADAAQAAAAOAAoAAAADAAQAAAAOAAsAAAADAAQAAAAPAAcAAAADAAQAAAAPAAgAAAADAAQAAAAPAAkAAAADAAQAAAAPAAoAAAADAAQAAAAPAAsAAAADAAQAAAASAAYAAAACAAYAAAATAAYAAAACAAUAAAAUAAYAAAACAAUAAAAVAAYAAAACAAUAAAAWAAYAAAACAAUAAAAXAAYAAAACAAUAAAAYAAYAAAACAAUAAAAZAAYAAAACAAUAAAAaAAYAAAACAAUAAAAbAAYAAAACAAUAAAAcAAYAAAACAAUAAAASAAcAAAADAAQAAAASAAgAAAADAAQAAAASAAkAAAADAAQAAAASAAoAAAADAAQAAAASAAsAAAADAAQAAAATAAcAAAADAAQAAAATAAgAAAADAAQAAAATAAkAAAADAAQAAAATAAoAAAADAAQAAAATAAsAAAADAAQAAAAUAAcAAAADAAQAAAAUAAgAAAADAAQAAAAUAAkAAAADAAQAAAAUAAoAAAADAAQAAAAUAAsAAAADAAQAAAAVAAcAAAADAAQAAAAVAAgAAAADAAQAAAAVAAkAAAADAAQAAAAVAAoAAAADAAQAAAAVAAsAAAADAAQAAAAWAAcAAAADAAQAAAAWAAgAAAADAAQAAAAWAAkAAAADAAQAAAAWAAoAAAADAAQAAAAWAAsAAAADAAQAAAAXAAcAAAADAAQAAAAXAAgAAAADAAQAAAAXAAkAAAADAAQAAAAXAAoAAAADAAQAAAAXAAsAAAADAAQAAAAYAAcAAAADAAQAAAAYAAgAAAADAAQAAAAYAAkAAAADAAQAAAAYAAoAAAADAAQAAAAYAAsAAAADAAQAAAAZAAcAAAADAAQAAAAZAAgAAAADAAQAAAAZAAkAAAADAAQAAAAZAAoAAAADAAQAAAAZAAsAAAADAAQAAAAaAAcAAAADAAQAAAAaAAgAAAADAAQAAAAaAAkAAAADAAQAAAAaAAoAAAADAAQAAAAaAAsAAAADAAQAAAAbAAcAAAADAAQAAAAbAAgAAAADAAQAAAAbAAkAAAADAAQAAAAbAAoAAAADAAQAAAAbAAsAAAADAAQAAAAcAAcAAAADAAQAAAAcAAgAAAADAAQAAAAcAAkAAAADAAQAAAAcAAoAAAADAAQAAAAcAAsAAAADAAQAAAAUAAQAAAACAAsAAAAVAAQAAAACAAoAAAAWAAQAAAACAAkAAAAdAAcAAAACAAUAAAAdAAgAAAADAAQAAAAdAAkAAAADAAQAAAAdAAoAAAADAAQAAAAdAAsAAAADAAQAAAAeAAcAAAACAAUAAAAeAAgAAAADAAQAAAAeAAkAAAADAAQAAAAeAAoAAAADAAQAAAAeAAsAAAADAAQAAAAfAAcAAAACAAUAAAAfAAgAAAADAAQAAAAfAAkAAAADAAQAAAAfAAoAAAADAAQAAAAfAAsAAAADAAQAAAAgAAcAAAACAAUAAAAgAAgAAAADAAQAAAAgAAkAAAADAAQAAAAgAAoAAAADAAQAAAAgAAsAAAADAAQAAAAhAAYAAAACAAYAAAAiAAYAAAACAAUAAAAhAAcAAAADAAQAAAAhAAgAAAADAAQAAAAhAAkAAAADAAQAAAAhAAoAAAADAAQAAAAhAAsAAAADAAQAAAAiAAcAAAADAAQAAAAiAAgAAAADAAQAAAAiAAkAAAADAAQAAAAiAAoAAAADAAQAAAAiAAsAAAADAAQAAAAjAAUAAAACAAcAAAAjAAYAAAADAAQAAAAjAAcAAAADAAQAAAAjAAgAAAADAAQAAAAjAAkAAAADAAQAAAAjAAoAAAADAAQAAAAjAAsAAAADAAQAAAAkAAUAAAACAAUAAAAkAAYAAAADAAQAAAAkAAcAAAADAAQAAAAkAAgAAAADAAQAAAAkAAkAAAADAAQAAAAkAAoAAAADAAQAAAAkAAsAAAADAAQAAAAlAAUAAAACAAUAAAAlAAYAAAADAAQAAAAlAAcAAAADAAQAAAAlAAgAAAADAAQAAAAlAAkAAAADAAQAAAAlAAoAAAADAAQAAAAlAAsAAAADAAQAAAAmAAUAAAACAAUAAAAmAAYAAAADAAQAAAAmAAcAAAADAAQAAAAmAAgAAAADAAQAAAAmAAkAAAADAAQAAAAmAAoAAAADAAQAAAAmAAsAAAADAAQAAAAnAAUAAAACAAUAAAAnAAYAAAADAAQAAAAnAAcAAAADAAQAAAAnAAgAAAADAAQAAAAnAAkAAAADAAQAAAAnAAoAAAADAAQAAAAnAAsAAAADAAQAAAAoAAUAAAACAAUAAAAoAAYAAAADAAQAAAAoAAcAAAADAAQAAAAoAAgAAAADAAQAAAAoAAkAAAADAAQAAAAoAAoAAAADAAQAAAAoAAsAAAADAAQAAAApAAUAAAACAAgAAAApAAYAAAADAAQAAAApAAcAAAADAAQAAAApAAgAAAADAAQAAAApAAkAAAADAAQAAAApAAoAAAADAAQAAAApAAsAAAADAAQAAAAqAAYAAAACAAUAAAAqAAcAAAADAAQAAAAqAAgAAAADAAQAAAAqAAkAAAADAAQAAAAqAAoAAAADAAQAAAAqAAsAAAADAAQAAAArAAYAAAACAAUAAAArAAcAAAADAAQAAAArAAgAAAADAAQAAAArAAkAAAADAAQAAAArAAoAAAADAAQAAAArAAsAAAADAAQAAAAsAAYAAAACAAUAAAAsAAcAAAADAAQAAAAsAAgAAAADAAQAAAAsAAkAAAADAAQAAAAsAAoAAAADAAQAAAAsAAsAAAADAAQAAAAtAAYAAAACAAUAAAAtAAcAAAADAAQAAAAtAAgAAAADAAQAAAAtAAkAAAADAAQAAAAtAAoAAAADAAQAAAAtAAsAAAADAAQAAAAuAAYAAAACAAUAAAAuAAcAAAADAAQAAAAuAAgAAAADAAQAAAAuAAkAAAADAAQAAAAuAAoAAAADAAQAAAAuAAsAAAADAAQAAAAvAAYAAAACAAUAAAAvAAcAAAADAAQAAAAvAAgAAAADAAQAAAAvAAkAAAADAAQAAAAvAAoAAAADAAQAAAAvAAsAAAADAAQAAAA=")
 tile_set = ExtResource("2")
+
+[node name="AtmosphereDecor" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Grave1" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.72, 0.74, 0.78, 0.9)
+position = Vector2(224, 356)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("24")
+region_enabled = true
+region_rect = Rect2(16, 224, 16, 16)
+
+[node name="IronFence1" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.68, 0.7, 0.74, 0.85)
+position = Vector2(352, 356)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("24")
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="DeadTree1" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.72, 0.64, 0.54, 0.88)
+position = Vector2(720, 292)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("24")
+region_enabled = true
+region_rect = Rect2(48, 32, 16, 16)
+
+[node name="Grave2" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.72, 0.74, 0.78, 0.9)
+position = Vector2(1320, 356)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("24")
+region_enabled = true
+region_rect = Rect2(16, 224, 16, 16)
+
+[node name="DeadTree2" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.72, 0.64, 0.54, 0.88)
+position = Vector2(2176, 356)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("24")
+region_enabled = true
+region_rect = Rect2(48, 32, 16, 16)
+
+[node name="IronFence2" type="Sprite2D" parent="AtmosphereDecor"]
+texture_filter = 1
+modulate = Color(0.68, 0.7, 0.74, 0.85)
+position = Vector2(2848, 356)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("24")
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
 
 [node name="Player" parent="." instance=ExtResource("5")]
 position = Vector2(128, 384)
@@ -99,27 +161,32 @@ position = Vector2(128, 384)
 
 [node name="Tablet1" parent="Inscriptions" instance=ExtResource("20")]
 position = Vector2(288, 384)
-inscription_title = "GATEHOUSE EPITAPH"
-inscription_text = "Strike bone with your cleaver [F / RMB] to steal embers. Fire lead [Space / LMB] only when steel blocks your path."
+inscription_title = "EDICT OF THE ASH COVENANT"
+inscription_text = "When Soren locked the Black Sun above Verenhold, the dead forgot how to rest. Cut bone with iron [J / LMB] to steal warmth; spend silvered lead [U / RMB] only on armored knights."
 
 [node name="Tablet2" parent="Inscriptions" instance=ExtResource("20")]
 position = Vector2(1696, 384)
-inscription_title = "WARNING ON THE CRUMBLED ARCH"
-inscription_text = "An Ironclad Templar guards the ridge ahead. Shatter its shield with shot, or dodge [Shift] past its back."
+inscription_title = "SENTINEL'S BRAND"
+inscription_text = "An Ironclad Warden of Soren's purge blocks the arch. Shatter its shield with shot, or dodge [Shift / C] past its blind side."
+
+[node name="Tablet3" parent="Inscriptions" instance=ExtResource("20")]
+position = Vector2(576, 320)
+inscription_title = "DISCIPLINE OF THE COHORT"
+inscription_text = "Three strokes of cold steel [J] unleash a heavy cleave. When tallow dims below a quarter, the Mire-Whisper breaks a knight's mind."
 
 [node name="TownNPCs" type="Node2D" parent="."]
 
 [node name="BellRingerNPC" parent="TownNPCs" instance=ExtResource("23")]
 position = Vector2(416, 384)
 npc_variant = 0
-npc_name = "HOLLOW BELL-RINGER"
-dialogue_text = "The parish bell cracked three nights past. Mind your wick, pilgrim — when dread takes hold, the shadows sprout teeth."
+npc_name = "BROTHER TOMA, BELL-RINGER"
+dialogue_text = "The Abbot swore the Pale Conjunction would banish rot and hunger... Instead only the iron bell cracked, and shadows grew teeth. Guard your tallow, Unburnt."
 
 [node name="AshWidowNPC" parent="TownNPCs" instance=ExtResource("23")]
 position = Vector2(1248, 384)
 npc_variant = 1
-npc_name = "THE ASH-WIDOW"
-dialogue_text = "They sealed the chapel behind sunken fen and bone. Seek the Lantern Shrine beyond the arch before your ember dies."
+npc_name = "MARA, THE ASH-WIDOW"
+dialogue_text = "My husband marched beside Marshal Halvar seven winters gone. Only Halvar descended beneath the marsh after Soren—and the gate clanged shut behind him."
 
 [node name="Braziers" type="Node2D" parent="."]
 

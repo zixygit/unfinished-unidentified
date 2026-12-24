@@ -1,8 +1,10 @@
 class_name Player
 extends CharacterBody2D
-## Gothic survival-platformer controller featuring Iron Cleaver melee + parry deflect,
-## Flintlock shooting with muzzle flash light, flickering Torchlight, procedural stride,
-## desperation dodge, coyote time, jump buffer, and variable jump height.
+## Gothic action-platformer controller in the style of Dead Cells / Blasphemous:
+## Iron Cleaver 3-hit combo with up-slash, down-thrust pogo and air impulse,
+## Flintlock shooting with muzzle flash light, flickering Torchlight,
+## roll / air dash with i-frames, flask heal, one-way drop-through,
+## coyote time, attack / jump buffering, and variable jump height.
 
 signal coin_collected
 signal damaged(current_health: int)
@@ -14,17 +16,23 @@ const AIR_DECEL: float = 950.0
 const VARIABLE_JUMP_CUT: float = 0.52
 const TERMINAL_VELOCITY: float = 840.0
 
-const COYOTE_TIME: float = 0.12
-const JUMP_BUFFER_TIME: float = 0.12
-const ROLL_DURATION: float = 0.28
-const DASH_DURATION: float = 0.15
-const DODGE_COOLDOWN: float = 0.85
-const MELEE_COOLDOWN: float = 0.26
-const COMBO_FINISH_COOLDOWN: float = 0.44
-const COMBO_WINDOW: float = 0.55
+const COYOTE_TIME: float = 0.14
+const JUMP_BUFFER_TIME: float = 0.16
+const ATTACK_BUFFER_TIME: float = 0.18
+const DROP_THROUGH_TIME: float = 0.24
+const ROLL_DURATION: float = 0.34
+const DASH_DURATION: float = 0.16
+const DODGE_COOLDOWN: float = 0.60
+const MELEE_COOLDOWN: float = 0.22
+const COMBO_FINISH_COOLDOWN: float = 0.36
+const COMBO_WINDOW: float = 0.60
 const INVINCIBILITY_DURATION: float = 1.25
 const KNOCKBACK_SPEED: Vector2 = Vector2(270.0, -370.0)
 const HITSTOP_DURATION: float = 0.05
+const AIR_IMPULSE_VELOCITY: float = -470.0
+const THRUST_BOUNCE_VELOCITY: float = -440.0
+const DEFAULT_COLLISION_MASK: int = 24
+const PLATFORM_LAYER_BIT: int = 8
 
 const BULLET_SCENE: PackedScene = preload("res://scenes/entities/player_bullet.tscn")
 const SLASH_SCENE: PackedScene = preload("res://scenes/entities/slash_effect.tscn")
@@ -54,6 +62,8 @@ var _can_dodge: bool = true
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
+var _attack_buffer_timer: float = 0.0
+var _drop_through_timer: float = 0.0
 var _dodge_timer: float = 0.0
 var _dodge_cooldown_timer: float = 0.0
 var _invincible_timer: float = 0.0
@@ -70,6 +80,7 @@ var _shake_strength: float = 0.0
 var _shake_decay: float = 26.0
 var _is_rolling: bool = false
 var _has_air_dashed: bool = false
+var _air_impulse_ready: bool = true
 var _combo_step: int = 0
 var _combo_reset_timer: float = 0.0
 var _action_anim_timer: float = 0.0
@@ -77,6 +88,7 @@ var _action_anim: StringName = &""
 var _spawn_position: Vector2 = Vector2.ZERO
 var _is_dead: bool = false
 var _sprite_base_pos: Vector2 = Vector2(0.0, -28.0)
+var _base_modulate: Color = Color(0.92, 0.85, 0.74, 1.0)
 
 
 func _exit_tree() -> void:
@@ -96,16 +108,42 @@ func _ready() -> void:
 	muzzle_light.energy = 0.0
 
 
+func _act(action: StringName) -> StringName:
+	if action_suffix.is_empty():
+		return action
+	var suffixed := StringName(str(action) + action_suffix)
+	return suffixed if InputMap.has_action(suffixed) else action
+
+
 func _apply_character_data(data: CharacterData) -> void:
 	if data != null:
 		_walk_speed = data.walk_speed
 		_jump_velocity = data.jump_velocity
 		_dodge_speed = data.dash_speed
 		_can_dodge = data.can_dash
+		_base_modulate = data.accent_color
 		if data.sprite_frames != null:
 			animated_sprite.sprite_frames = data.sprite_frames
 			_play_anim_safe(&"idle")
-	AssetBridge.try_apply_fantasy_knight(animated_sprite)
+	var using_hires: bool = _is_hires_sprite_frames()
+	if using_hires:
+		animated_sprite.scale = Vector2(0.42, 0.42)
+		animated_sprite.position = Vector2(0.0, -51.2)
+		animated_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		gun_muzzle.position = Vector2(38.0, -45.0)
+		_base_modulate = Color.WHITE
+	elif AssetBridge.try_apply_fantasy_knight(animated_sprite):
+		animated_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_base_modulate = Color(0.96, 0.92, 0.86, 1.0)
+	animated_sprite.modulate = _base_modulate
+
+
+func _is_hires_sprite_frames() -> bool:
+	var frames := animated_sprite.sprite_frames
+	if frames == null or not frames.has_animation(&"idle") or frames.get_frame_count(&"idle") <= 0:
+		return false
+	var tex := frames.get_frame_texture(&"idle", 0)
+	return tex != null and tex.get_height() >= 128
 
 
 func _physics_process(delta: float) -> void:
@@ -127,6 +165,7 @@ func _physics_process(delta: float) -> void:
 			_on_landed(_last_fall_speed)
 		_coyote_timer = COYOTE_TIME
 		_has_air_dashed = false
+		_air_impulse_ready = true
 	else:
 		_last_fall_speed = maxf(0.0, velocity.y)
 
@@ -137,13 +176,19 @@ func _physics_process(delta: float) -> void:
 			GameManager.cycle_weapon(1)
 			AudioManager.play_sfx("ui_click", 0.9)
 
-	var move_input: float = Input.get_axis("move_left" + action_suffix, "move_right" + action_suffix)
+	if Input.is_action_just_pressed(_act(&"flask")):
+		_try_flask()
+
+	var move_input: float = Input.get_axis(_act(&"move_left"), _act(&"move_right"))
 	if not is_zero_approx(move_input) and _dodge_timer <= 0.0:
 		_facing = signf(move_input)
 		visuals.scale.x = _facing
 
 	if _can_dodge and Input.is_action_just_pressed(&"dash") and _dodge_cooldown_timer <= 0.0 and _dodge_timer <= 0.0:
 		if on_floor or not _has_air_dashed:
+			if not is_zero_approx(move_input):
+				_facing = signf(move_input)
+				visuals.scale.x = _facing
 			_start_dodge(on_floor)
 
 	if _dodge_timer > 0.0:
@@ -158,13 +203,16 @@ func _physics_process(delta: float) -> void:
 		_update_procedural_anim(delta, is_on_floor())
 		return
 
-	if Input.is_action_just_pressed("jump" + action_suffix):
-		_jump_buffer_timer = JUMP_BUFFER_TIME
+	if Input.is_action_just_pressed(_act(&"jump")):
+		if on_floor and platform_detector.is_colliding() and Input.is_action_pressed(_act(&"move_down")):
+			_start_drop_through()
+		else:
+			_jump_buffer_timer = JUMP_BUFFER_TIME
 
 	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
 		_perform_jump()
 
-	if Input.is_action_just_released("jump" + action_suffix) and velocity.y < 0.0:
+	if Input.is_action_just_released(_act(&"jump")) and velocity.y < 0.0:
 		velocity.y *= VARIABLE_JUMP_CUT
 
 	velocity.y = minf(TERMINAL_VELOCITY, velocity.y + get_gravity().y * delta)
@@ -180,7 +228,7 @@ func _physics_process(delta: float) -> void:
 	floor_stop_on_slope = not platform_detector.is_colliding()
 	move_and_slide()
 
-	if on_floor and absf(velocity.x) > 45.0:
+	if on_floor and absf(velocity.x) > 45.0 and _drop_through_timer <= 0.0:
 		_step_timer -= delta
 		if _step_timer <= 0.0:
 			_step_timer = 0.28
@@ -188,12 +236,33 @@ func _physics_process(delta: float) -> void:
 	else:
 		_step_timer = 0.05
 
-	if Input.is_action_just_pressed(&"melee"):
-		_try_melee()
-	elif Input.is_action_just_pressed("shoot" + action_suffix):
+	if Input.is_action_just_pressed(_act(&"melee")):
+		_attack_buffer_timer = ATTACK_BUFFER_TIME
+	if _attack_buffer_timer > 0.0 and melee_cooldown.is_stopped():
+		_try_melee(_current_melee_aim())
+	if Input.is_action_just_pressed(_act(&"shoot")):
 		_try_shoot()
 
 	_update_procedural_anim(delta, on_floor)
+
+
+func _current_melee_aim() -> StringName:
+	if Input.is_action_pressed(_act(&"move_up")):
+		return &"up"
+	if Input.is_action_pressed(_act(&"move_down")) and not is_on_floor():
+		return &"down"
+	return &"forward"
+
+
+func _start_drop_through() -> void:
+	_drop_through_timer = DROP_THROUGH_TIME
+	_jump_buffer_timer = 0.0
+	_coyote_timer = 0.0
+	_walk_cycle = 0.0
+	collision_mask = DEFAULT_COLLISION_MASK & ~PLATFORM_LAYER_BIT
+	velocity.x *= 0.35
+	velocity.y = maxf(velocity.y, 80.0)
+	AudioManager.play_sfx("dodge", 0.8, -6.0)
 
 
 func _update_timers(delta: float) -> void:
@@ -201,6 +270,12 @@ func _update_timers(delta: float) -> void:
 		_coyote_timer = maxf(0.0, _coyote_timer - delta)
 	if _jump_buffer_timer > 0.0:
 		_jump_buffer_timer = maxf(0.0, _jump_buffer_timer - delta)
+	if _attack_buffer_timer > 0.0:
+		_attack_buffer_timer = maxf(0.0, _attack_buffer_timer - delta)
+	if _drop_through_timer > 0.0:
+		_drop_through_timer = maxf(0.0, _drop_through_timer - delta)
+		if _drop_through_timer <= 0.0:
+			collision_mask = DEFAULT_COLLISION_MASK
 	if _dodge_timer > 0.0:
 		_dodge_timer = maxf(0.0, _dodge_timer - delta)
 		if _dodge_timer <= 0.0:
@@ -295,31 +370,83 @@ func _on_landed(fall_speed: float) -> void:
 		_tween_squash(Vector2(1.1, 0.9))
 
 
-func _try_melee() -> void:
+func _try_flask() -> void:
+	if _is_dead:
+		return
+	if GameManager.use_flask():
+		AudioManager.play_sfx("powerup", 0.92, -2.0)
+		_flash_heal()
+		GameManager.spawn_floating_text(global_position + Vector2(0.0, -62.0), "+1 BODY", Color(0.96, 0.42, 0.4, 1.0))
+	elif GameManager.health >= GameManager.max_health:
+		AudioManager.play_sfx("flintlock_dry", 0.9, -4.0)
+		GameManager.spawn_floating_text(global_position + Vector2(0.0, -62.0), "BODY FULL", Color(0.9, 0.82, 0.66, 1.0))
+	else:
+		AudioManager.play_sfx("flintlock_dry", 0.8, -4.0)
+		GameManager.spawn_floating_text(global_position + Vector2(0.0, -62.0), "NO FLASKS", Color(0.92, 0.35, 0.3, 1.0))
+
+
+func _flash_heal() -> void:
+	animated_sprite.modulate = Color(1.5, 1.25, 0.85, 1.0)
+	var tween := create_tween()
+	tween.tween_property(animated_sprite, ^"modulate", _base_modulate, 0.3)
+
+
+func notify_melee_hit(aim: StringName = &"forward") -> void:
+	if _is_dead or is_on_floor():
+		return
+	if aim == &"down":
+		velocity.y = THRUST_BOUNCE_VELOCITY
+		_has_air_dashed = false
+		_air_impulse_ready = true
+		dust_particles.restart()
+		dust_particles.emitting = true
+		_tween_squash(Vector2(0.86, 1.16))
+	elif _air_impulse_ready:
+		_air_impulse_ready = false
+		velocity.y = minf(velocity.y, AIR_IMPULSE_VELOCITY)
+		_tween_squash(Vector2(0.9, 1.1))
+
+
+func _try_melee(aim: StringName = &"forward") -> void:
 	if not melee_cooldown.is_stopped():
 		return
+	_attack_buffer_timer = 0.0
 
-	_combo_step = (_combo_step % 3) + 1 if _combo_reset_timer > 0.0 else 1
-	var is_finisher: bool = (_combo_step == 3)
-	var damage: int = 2 if is_finisher else 1
+	var is_finisher: bool = false
+	if aim == &"forward":
+		_combo_step = (_combo_step % 3) + 1 if _combo_reset_timer > 0.0 else 1
+		is_finisher = (_combo_step == 3)
+	else:
+		_combo_step = 0
+	var desperation: bool = GameManager.is_afflicted
+	var damage: int = (2 if is_finisher else 1) + (1 if desperation else 0)
 
 	melee_cooldown.wait_time = COMBO_FINISH_COOLDOWN if is_finisher else MELEE_COOLDOWN
 	melee_cooldown.start()
 	_combo_reset_timer = 0.0 if is_finisher else COMBO_WINDOW
 
 	var slash := SLASH_SCENE.instantiate() as SlashEffect
-	slash.position = Vector2(40.0 if is_finisher else 36.0, -24.0)
-	if _combo_step == 2:
-		slash.scale = Vector2(1.0, -1.0)
-	elif is_finisher:
-		slash.scale = Vector2(1.3, 1.3)
-	slash.configure(_facing, damage, self)
+	match aim:
+		&"up":
+			slash.position = Vector2(8.0, -62.0)
+			slash.rotation = -PI * 0.5
+		&"down":
+			slash.position = Vector2(6.0, 16.0)
+			slash.rotation = PI * 0.5
+		_:
+			slash.position = Vector2(40.0 if is_finisher else 36.0, -24.0)
+			if _combo_step == 2:
+				slash.scale = Vector2(1.0, -1.0)
+			elif is_finisher:
+				slash.scale = Vector2(1.3, 1.3)
+	slash.configure(_facing, damage, self, desperation, aim)
 	visuals.add_child(slash)
 
-	if is_on_floor():
+	if is_on_floor() and aim == &"forward":
 		velocity.x += _facing * (145.0 if is_finisher else 90.0)
 
-	_action_anim = StringName("attack_%d" % _combo_step)
+	var anim_step: int = _combo_step if _combo_step > 0 else 1
+	_action_anim = StringName("attack_%d" % anim_step)
 	_action_anim_timer = 0.28 if is_finisher else 0.20
 	_play_anim_safe(_action_anim)
 
@@ -349,6 +476,13 @@ func _try_shoot() -> void:
 	var cooldown: float = weapon.fire_cooldown if weapon != null else 0.42
 	var sfx: String = weapon.sfx_id if weapon != null else "flintlock"
 
+	var aim_angle: float = 0.0
+	if Input.is_action_pressed(_act(&"move_up")):
+		aim_angle = -PI * 0.5
+	elif Input.is_action_pressed(_act(&"move_down")) and not is_on_floor():
+		aim_angle = PI * 0.5
+	var aim_vec: Vector2 = Vector2(_facing, 0.0).rotated(aim_angle)
+
 	for i: int in range(count):
 		var bullet := BULLET_SCENE.instantiate() as PlayerBullet
 		bullet.global_position = gun_muzzle.global_position
@@ -358,14 +492,14 @@ func _try_shoot() -> void:
 			angle_offset_deg = t * spread
 		elif spread > 0.0:
 			angle_offset_deg = randf_range(-spread * 0.5, spread * 0.5)
-		var base_dir := Vector2(_facing * speed, -4.0).rotated(deg_to_rad(angle_offset_deg))
+		var base_dir := (aim_vec * speed + Vector2(0.0, -4.0) * absf(aim_vec.x)).rotated(deg_to_rad(angle_offset_deg))
 		bullet.configure(base_dir, weapon)
 		get_tree().current_scene.add_child(bullet)
 
 	velocity.x -= _facing * 105.0
 	_muzzle_flash_energy = 2.9
 	muzzle_light.energy = _muzzle_flash_energy
-	muzzle_particles.direction = Vector2(_facing, -0.15)
+	muzzle_particles.direction = aim_vec
 	muzzle_particles.restart()
 	muzzle_particles.emitting = true
 	add_camera_shake(4.5)
@@ -379,6 +513,20 @@ func _try_shoot() -> void:
 	AudioManager.play_sfx(sfx, randf_range(0.88, 1.02))
 	_tween_squash(Vector2(0.88, 1.08))
 
+
+func _play_3d_animation(anim_name: String) -> void:
+	var model := _find_animated_3d_model(self)
+	if model != null and model.has_method(&"play_animation"):
+		model.play_animation(anim_name)
+
+func _find_animated_3d_model(n: Node) -> Node:
+	if n != self and n.has_method(&"play_animation"):
+		return n
+	for c in n.get_children():
+		var r := _find_animated_3d_model(c)
+		if r != null:
+			return r
+	return null
 
 func _play_anim_safe(target: StringName) -> void:
 	var frames := animated_sprite.sprite_frames
@@ -424,7 +572,7 @@ func _update_procedural_anim(delta: float, on_floor: bool) -> void:
 
 	var frames := animated_sprite.sprite_frames
 	var single_frame: bool = frames == null or frames.get_frame_count(animated_sprite.animation) <= 1
-	if single_frame and on_floor and absf(velocity.x) > 25.0 and _dodge_timer <= 0.0:
+	if single_frame and on_floor and absf(velocity.x) > 25.0 and _dodge_timer <= 0.0 and _action_anim_timer <= 0.0:
 		_walk_cycle += delta * 15.0
 		animated_sprite.position.y = _sprite_base_pos.y - absf(sin(_walk_cycle)) * 4.5
 		animated_sprite.rotation = sin(_walk_cycle) * 0.08
@@ -447,6 +595,7 @@ func take_damage(amount: int = 1, source_position: Vector2 = global_position) ->
 	add_camera_shake(10.0)
 	_flash_hit()
 	trigger_brief_hitstop(HITSTOP_DURATION)
+	_play_3d_animation("Hit")
 	GameManager.spawn_floating_text(global_position + Vector2(0.0, -58.0), "-%d BODY" % amount, Color(0.95, 0.28, 0.26, 1.0))
 
 	var died: bool = GameManager.damage_player(amount)
@@ -474,9 +623,13 @@ func _start_death_sequence() -> void:
 	_is_dead = true
 	_dodge_timer = 0.0
 	_action_anim_timer = 0.0
+	_attack_buffer_timer = 0.0
+	_drop_through_timer = 0.0
+	collision_mask = DEFAULT_COLLISION_MASK
 	velocity = Vector2(velocity.x * 0.25, minf(velocity.y, 0.0))
 	animated_sprite.visible = true
 	_play_anim_safe(&"death")
+	_play_3d_animation("Death")
 	if death_particles != null:
 		death_particles.restart()
 		death_particles.emitting = true
@@ -491,6 +644,8 @@ func _start_death_sequence() -> void:
 func bounce(impulse_y: float = -760.0) -> void:
 	velocity.y = impulse_y
 	_coyote_timer = 0.0
+	_air_impulse_ready = true
+	_has_air_dashed = false
 	_tween_squash(Vector2(0.84, 1.18))
 
 
@@ -501,6 +656,11 @@ func bounce_from_stomp() -> void:
 func respawn_at_checkpoint() -> void:
 	velocity = Vector2.ZERO
 	_dodge_timer = 0.0
+	_drop_through_timer = 0.0
+	_attack_buffer_timer = 0.0
+	_invincible_timer = 0.0
+	collision_mask = DEFAULT_COLLISION_MASK
+	animated_sprite.visible = true
 	if GameManager.has_checkpoint:
 		global_position = GameManager.checkpoint_position
 	else:
@@ -551,7 +711,7 @@ func _tween_squash(target_scale: Vector2) -> void:
 func _flash_hit() -> void:
 	animated_sprite.modulate = Color(2.4, 0.35, 0.35, 1.0)
 	var tween := create_tween()
-	tween.tween_property(animated_sprite, ^"modulate", Color(0.92, 0.85, 0.74, 1.0), 0.24)
+	tween.tween_property(animated_sprite, ^"modulate", _base_modulate, 0.24)
 
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
